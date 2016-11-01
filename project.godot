@@ -13,7 +13,9 @@ config_version=5
 config/name="MFG Gamblers Entry"
 run/main_scene="uid://cigh0edctb265"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/show_image=false
 config/icon="res://images/icon.svg"
+boot_splash/enabled=false
 
 [audio]
 
