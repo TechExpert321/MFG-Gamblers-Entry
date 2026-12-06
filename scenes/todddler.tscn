@@ -1,21 +1,24 @@
 [gd_scene format=3 uid="uid://ir7asd4b0vsa"]
 
-[ext_resource type="Texture2D" uid="uid://n7w24x37bhtd" path="res://images/icon.svg" id="1_wmlrg"]
+[ext_resource type="Script" uid="uid://cd7mbeb17ut4a" path="res://scenes/todddler.gd" id="1_603wq"]
+[ext_resource type="Texture2D" uid="uid://n7w24x37bhtd" path="res://images/icon.svg" id="2_4shjy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sf3j8"]
 size = Vector2(128, 129)
 
 [node name="Toddler" type="CharacterBody2D" unique_id=1590420033]
+script = ExtResource("1_603wq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1612001106]
 modulate = Color(1, 0, 0, 1)
-texture = ExtResource("1_wmlrg")
+texture = ExtResource("2_4shjy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=328150368]
 position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_sf3j8")
 
 [node name="Toddler See" type="Node2D" parent="." unique_id=1857858067]
+unique_name_in_owner = true
 rotation = 4.712389
 
 [node name="RayCast2D" type="RayCast2D" parent="Toddler See" unique_id=1949644780]
