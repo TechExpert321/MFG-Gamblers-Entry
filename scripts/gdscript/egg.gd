@@ -12,10 +12,11 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.type() == "player":
+	if body.is_in_group("player"):
 		Globals.eggs += 1
-	queue_free()
+		queue_free()
 
+	
 ##some stuff to help the toddlers
 func type():
 	return "egg"

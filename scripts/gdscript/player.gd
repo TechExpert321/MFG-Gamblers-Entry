@@ -1,21 +1,33 @@
 extends CharacterBody2D
 
-const SPEED = 18000.0
+@export var speed := 200
+@export var turn_speed := 20
+@export var acceleration := 7
+@export var deacceleration := 7
 
 func _physics_process(delta: float) -> void:
-	
 	#movement
 	var dir = Input.get_vector("left", "right", "up", "down")
 	if dir:
-		velocity = dir.normalized() * SPEED * delta
+		var decay := 1.0 - exp(-acceleration * delta)
+		velocity = velocity.move_toward(dir.normalized() * speed, speed * decay)
+		
 		Globals.is_moving = true
 		Globals.player_coords = global_position
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.y = move_toward(velocity.x, 0, SPEED)
+		var decay := 1.0 - exp(-deacceleration * delta)
+		velocity = velocity.move_toward(Vector2.ZERO, speed * decay)
+		
 		Globals.is_moving = false
 	
+	rotate_to_mouse(delta)
 	move_and_slide()
+
+# rotate player toward mouse smoothly
+func rotate_to_mouse(dt : float) -> void:
+	var target_angle = (get_global_mouse_position() - global_position).angle()
+	var decay = 1 - exp(-turn_speed * dt)
+	rotation = lerp_angle(rotation, target_angle, decay)
 
 ##some stuff to help the toddlers
 func type():
