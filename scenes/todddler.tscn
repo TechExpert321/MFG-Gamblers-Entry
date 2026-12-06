@@ -16,6 +16,7 @@ position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_sf3j8")
 
 [node name="Toddler See" type="Node2D" parent="." unique_id=1857858067]
+rotation = 4.712389
 
 [node name="RayCast2D" type="RayCast2D" parent="Toddler See" unique_id=1949644780]
 target_position = Vector2(0, 400)

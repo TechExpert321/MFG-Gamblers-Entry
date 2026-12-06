@@ -16,5 +16,6 @@ func _physics_process(delta: float) -> void:
 	
 	move_and_slide()
 
-func is_player():
-	return true
+##some stuff to help the toddlers
+func type():
+	return "player"
