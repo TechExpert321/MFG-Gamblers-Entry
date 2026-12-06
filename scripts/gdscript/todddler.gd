@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @onready var toddler_see: Node2D = %"Toddler See"
 
-var speed = 100
+var speed = 10000
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -13,7 +13,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	
 	#calculate where toddler should go to get to target
-	var target_dir = global_position.direction_to(detect_see() if detect_see() else Vector2.ZERO)
+	var target_dir = global_position.direction_to(detect_see() if detect_see() else global_position)
 	if target_dir:
 		velocity = target_dir * speed * delta
 	else:
@@ -27,5 +27,8 @@ func _physics_process(delta: float) -> void:
 func detect_see():
 	for ray: RayCast2D in toddler_see.get_children():
 		if ray.is_colliding():
-			return to_global(ray.target_position)
+			return to_global(ray.target_position.rotated(deg_to_rad(toddler_see.rotation_degrees)))
 	return null
+
+func type():
+	return "toddler"
