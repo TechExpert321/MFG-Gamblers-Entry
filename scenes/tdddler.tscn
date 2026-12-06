@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ir7asd4b0vsa"]
+
+[ext_resource type="Texture2D" uid="uid://n7w24x37bhtd" path="res://images/icon.svg" id="1_wmlrg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sf3j8"]
+size = Vector2(128, 129)
+
+[node name="Toddler" type="CharacterBody2D" unique_id=1590420033]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1612001106]
+modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_wmlrg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=328150368]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_sf3j8")
+
+[node name="Toddler See" type="Node2D" parent="." unique_id=1857858067]
+
+[node name="RayCast2D" type="RayCast2D" parent="Toddler See" unique_id=1949644780]
+target_position = Vector2(0, 400)
+
+[node name="RayCast2D2" type="RayCast2D" parent="Toddler See" unique_id=1921108315]
+target_position = Vector2(-50, 360)
+
+[node name="RayCast2D3" type="RayCast2D" parent="Toddler See" unique_id=780560149]
+target_position = Vector2(50, 360)
+
+[node name="RayCast2D4" type="RayCast2D" parent="Toddler See" unique_id=410061041]
+target_position = Vector2(100, 325)
+
+[node name="RayCast2D5" type="RayCast2D" parent="Toddler See" unique_id=1500195196]
+target_position = Vector2(-100, 325)
