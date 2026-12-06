@@ -6,7 +6,8 @@
 
 [node name="Node2D" type="Node2D" unique_id=2073566688]
 
-[node name="CharacterBody2D" parent="." unique_id=614712099 instance=ExtResource("1_o5qli")]
+[node name="Player" parent="." unique_id=614712099 instance=ExtResource("1_o5qli")]
+unique_name_in_owner = true
 position = Vector2(337, 212)
 
 [node name="Egg" parent="." unique_id=1134672259 instance=ExtResource("2_0wfyh")]
