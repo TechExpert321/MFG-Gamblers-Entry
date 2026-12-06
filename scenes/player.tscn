@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
 size = Vector2(128, 128)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=614712099]
+[node name="Player" type="CharacterBody2D" unique_id=614712099]
 motion_mode = 1
 script = ExtResource("1_3vyb7")
 
