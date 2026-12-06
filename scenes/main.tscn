@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://cigh0edctb265"]
 
 [ext_resource type="PackedScene" uid="uid://dmnp8skljnj71" path="res://scenes/player.tscn" id="1_0wfyh"]
-[ext_resource type="Texture2D" uid="uid://b2c6c7mwrk0xx" path="res://images/grass_and_dirt.png" id="1_sugp2"]
+[ext_resource type="Texture2D" uid="uid://b2c6c7mwrk0xx" path="res://images/Tiles/grass_and_dirt.png" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://ir7asd4b0vsa" path="res://scenes/todddler.tscn" id="2_sugp2"]
 [ext_resource type="PackedScene" uid="uid://2ysq1w0hxhj5" path="res://scenes/egg.tscn" id="4_jyhfs"]
 
