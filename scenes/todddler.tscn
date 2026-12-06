@@ -16,6 +16,7 @@ vision_angle_deg = 100.0
 danger_zone = 125.0
 min_roam_wait = 1.0
 max_roam_wait = 3.0
+max_random_pos = 300.0
 player_radius = 50
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1612001106]
