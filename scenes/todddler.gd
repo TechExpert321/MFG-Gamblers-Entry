@@ -9,11 +9,13 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	detect_see()
+	pass
 
 
 ##figure out if the toddler sees anything
 func detect_see():
+	var objects = []
 	for ray: RayCast2D in toddler_see.get_children():
 		if ray.is_colliding():
-			print("sees")
+			objects.append(ray.target_position)
+	return objects
