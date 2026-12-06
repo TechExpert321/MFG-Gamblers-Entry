@@ -9,15 +9,12 @@ size = Vector2(128, 129)
 [node name="Toddler" type="CharacterBody2D" unique_id=1590420033]
 motion_mode = 1
 script = ExtResource("1_603wq")
-walk_speed = 100
-run_speed = 200
+run_speed = 150
 vision_range = 350.0
 vision_angle_deg = 100.0
 danger_zone = 125.0
 min_roam_wait = 1.0
 max_roam_wait = 3.0
-max_random_pos = 300.0
-player_radius = 50
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1612001106]
 modulate = Color(1, 0, 0, 1)
@@ -48,7 +45,8 @@ target_position = Vector2(-100, 325)
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=688887399]
 path_postprocessing = 1
-avoidance_enabled = true
+radius = 30.0
+max_speed = 150.0
 debug_enabled = true
 
 [node name="LineOfSightRay" type="RayCast2D" parent="." unique_id=2107633712]
