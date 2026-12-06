@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ir7asd4b0vsa"]
 
-[ext_resource type="Script" uid="uid://cd7mbeb17ut4a" path="res://scenes/todddler.gd" id="1_603wq"]
+[ext_resource type="Script" uid="uid://cd7mbeb17ut4a" path="res://scripts/gdscript/todddler.gd" id="1_603wq"]
 [ext_resource type="Texture2D" uid="uid://n7w24x37bhtd" path="res://images/icon.svg" id="2_4shjy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sf3j8"]
