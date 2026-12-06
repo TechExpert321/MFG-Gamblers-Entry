@@ -1,12 +1,6 @@
-<<<<<<< HEAD
-[gd_scene format=3 uid="uid://c0vp33o01mgxo"]
-
-[ext_resource type="Script" path="res://scripts/gdscript/player.gd" id="1_3vyb7"]
-=======
 [gd_scene format=3 uid="uid://dmnp8skljnj71"]
 
 [ext_resource type="Script" uid="uid://bymg40woi1dmv" path="res://scripts/gdscript/player.gd" id="1_3vyb7"]
->>>>>>> 2539ff5d097d62491744b4b05d9701737fc61da3
 [ext_resource type="Texture2D" uid="uid://n7w24x37bhtd" path="res://images/icon.svg" id="2_g2els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
