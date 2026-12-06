@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://2ysq1w0hxhj5"]
 
-[ext_resource type="Texture2D" uid="uid://n7w24x37bhtd" path="res://images/icon.svg" id="1_maxla"]
 [ext_resource type="Script" uid="uid://80u5ylrki81h" path="res://scripts/gdscript/egg.gd" id="1_qlus4"]
+[ext_resource type="Texture2D" uid="uid://dnpa4d85tfyed" path="res://images/Eggs/egg1.png" id="2_qlus4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sf3j8"]
 radius = 27.294687
@@ -10,9 +10,9 @@ radius = 27.294687
 script = ExtResource("1_qlus4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2101922501]
-modulate = Color(0, 1, 0, 1)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("1_maxla")
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("2_qlus4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2085043315]
 shape = SubResource("CircleShape2D_sf3j8")

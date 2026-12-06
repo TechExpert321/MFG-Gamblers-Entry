@@ -13,7 +13,7 @@ walk_speed = 100
 run_speed = 200
 vision_range = 350.0
 vision_angle_deg = 100.0
-danger_zone = 150.0
+danger_zone = 125.0
 min_roam_wait = 1.0
 max_roam_wait = 3.0
 player_radius = 50
@@ -53,3 +53,4 @@ debug_enabled = true
 [node name="LineOfSightRay" type="RayCast2D" parent="." unique_id=2107633712]
 rotation = -1.5707964
 target_position = Vector2(-100, 325)
+collide_with_areas = true

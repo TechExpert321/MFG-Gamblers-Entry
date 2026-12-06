@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b2c6c7mwrk0xx"
-path="res://.godot/imported/grass_and_dirt.png-62673cd14607ce28f77c01da6eff238f.ctex"
+uid="uid://b4yagw857hgtr"
+path="res://.godot/imported/raised_platforms.png-9d675dc54281b753ccdac8a5b53a0b96.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/grass_and_dirt.png"
-dest_files=["res://.godot/imported/grass_and_dirt.png-62673cd14607ce28f77c01da6eff238f.ctex"]
+source_file="res://images/Tiles/raised_platforms.png"
+dest_files=["res://.godot/imported/raised_platforms.png-9d675dc54281b753ccdac8a5b53a0b96.ctex"]
 
 [params]
 
