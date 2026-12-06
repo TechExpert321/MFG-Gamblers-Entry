@@ -60,10 +60,11 @@ tile_map_data = PackedByteArray("AAABAAAAAAAAAAAAAAABAAEAAAAAAAEAAAABAAIAAAAAAAI
 tile_set = SubResource("TileSet_md3au")
 
 [node name="Player" parent="." unique_id=614712099 instance=ExtResource("1_0wfyh")]
-position = Vector2(337, 266)
+position = Vector2(217, 494)
+turn_speed = 0
 
 [node name="Toddler" parent="." unique_id=1590420033 instance=ExtResource("2_sugp2")]
-position = Vector2(498, 125)
+position = Vector2(534, 273)
 
 [node name="Egg" parent="." unique_id=1134672259 instance=ExtResource("4_jyhfs")]
 position = Vector2(368, 152)
