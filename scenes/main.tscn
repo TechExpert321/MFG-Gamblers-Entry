@@ -1,8 +1,21 @@
 [gd_scene format=3 uid="uid://cigh0edctb265"]
 
 [ext_resource type="PackedScene" uid="uid://dmnp8skljnj71" path="res://scenes/player.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://2ysq1w0hxhj5" path="res://scenes/egg.tscn" id="2_0wfyh"]
 
 [node name="Node2D" type="Node2D" unique_id=2073566688]
 
 [node name="CharacterBody2D" parent="." unique_id=614712099 instance=ExtResource("1_o5qli")]
 position = Vector2(337, 212)
+
+[node name="Egg" parent="." unique_id=1134672259 instance=ExtResource("2_0wfyh")]
+position = Vector2(757, 155)
+
+[node name="Egg2" parent="." unique_id=1541885358 instance=ExtResource("2_0wfyh")]
+position = Vector2(742, 446)
+
+[node name="Egg3" parent="." unique_id=1458204307 instance=ExtResource("2_0wfyh")]
+position = Vector2(106, 414)
+
+[node name="Egg4" parent="." unique_id=567771636 instance=ExtResource("2_0wfyh")]
+position = Vector2(235, 74)
