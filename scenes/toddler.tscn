@@ -7,15 +7,17 @@
 radius = 76.105194
 
 [node name="Toddler" type="CharacterBody2D" unique_id=1590420033]
+y_sort_enabled = true
 motion_mode = 1
 wall_min_slide_angle = 0.0
 script = ExtResource("1_603wq")
-vision_range = 150.0
+vision_range = 125.0
 vision_angle_deg = 90.0
-danger_zone = 50.0
+danger_zone = 30.0
+hearing_radius = 125.0
+sound_look_duration = 2.0
 min_roam_wait = 1.0
 max_roam_wait = 3.0
-player_radius = 15
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1612001106]
 modulate = Color(1, 0, 0, 1)

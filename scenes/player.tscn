@@ -78,10 +78,10 @@ radius = 7.071068
 
 [node name="Player" type="CharacterBody2D" unique_id=614712099 groups=["player"]]
 z_index = 1
+y_sort_enabled = true
 motion_mode = 1
 script = ExtResource("1_3vyb7")
-speed = 125
-turn_speed = 0
+crouch_speed = 75.0
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=260070883]
 texture_filter = 1
