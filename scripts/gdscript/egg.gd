@@ -1,7 +1,6 @@
 extends Area2D
 
 @onready var egg: Sprite2D = $Egg
-@onready var shadow: Sprite2D = $Shadow
 
 const Eggs_Texture : Array = [
 	preload("uid://dnpa4d85tfyed"),
@@ -11,13 +10,14 @@ const Eggs_Texture : Array = [
 
 var time_passed: float = 0.0
 var start_y: float = 0.0
-var start_scale_x : float = 0.0
+
+var _collected : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	egg.texture = Eggs_Texture[randi() % Eggs_Texture.size()]
 	start_y = egg.position.y
-	start_scale_x = shadow.scale.x
+
 
 func _process(delta: float) -> void:
 	time_passed += delta
@@ -29,13 +29,18 @@ func _process(delta: float) -> void:
 	var wave: float = sin(time_passed * frequency)
 
 	egg.position.y = start_y + wave * amplitude
-	shadow.scale.x = start_scale_x + wave * 0.1
 
 func _on_body_entered(body: Node2D) -> void:
+	if _collected:
+		return
 	if body.is_in_group("player"):
-		Globals.eggs += 1
-	queue_free()
+		Globals.accquired_eggs += 1
+		_collected = true
+	elif body.is_in_group("toddler"):
+		Globals.eaten_eggs += 1
+		_collected = true
+		
+		if body.has_method("sugar_up"):
+			body.sugar_up()
 
-##some stuff to help the toddlers
-func type():
-	return "egg"
+	queue_free()
