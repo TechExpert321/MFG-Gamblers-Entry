@@ -131,7 +131,7 @@ func detect_see() -> bool:
 	var cos_half_cone := cos(half_cone_rad)
 
 	#get player distance relative to toddler
-	var to_player := player.global_position - global_position
+	var to_player := (player.global_position - global_position)
 	var distance := to_player.length() #makes the distance a scalar
 	var can_see_player := false
 
@@ -141,7 +141,7 @@ func detect_see() -> bool:
 		var player_in_cone := forward.dot(dir_to_player) >= cos_half_cone
 
 		if player_in_danger_zone or player_in_cone:
-			line_of_sight_ray.target_position = line_of_sight_ray.to_local(player.global_position)
+			line_of_sight_ray.target_position = line_of_sight_ray.to_local(player.global_position + Vector2(0, 12))
 			line_of_sight_ray.force_raycast_update()
 			can_see_player = line_of_sight_ray.is_colliding() and line_of_sight_ray.get_collider() == player
 	queue_redraw()
