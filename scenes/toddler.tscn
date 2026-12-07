@@ -10,12 +10,13 @@ size = Vector2(128, 129)
 motion_mode = 1
 script = ExtResource("1_603wq")
 walk_speed = 100
-run_speed = 150
+run_speed = 200
 vision_range = 350.0
 vision_angle_deg = 100.0
-danger_zone = 125.0
+danger_zone = 150.0
 min_roam_wait = 1.0
 max_roam_wait = 3.0
+player_radius = 50
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1612001106]
 modulate = Color(1, 0, 0, 1)
@@ -46,11 +47,9 @@ target_position = Vector2(-100, 325)
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=688887399]
 path_postprocessing = 1
-radius = 30.0
-max_speed = 150.0
+avoidance_enabled = true
 debug_enabled = true
 
 [node name="LineOfSightRay" type="RayCast2D" parent="." unique_id=2107633712]
 rotation = -1.5707964
 target_position = Vector2(-100, 325)
-collide_with_areas = true
