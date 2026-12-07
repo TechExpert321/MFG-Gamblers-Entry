@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://2ysq1w0hxhj5"]
 
 [ext_resource type="Script" uid="uid://80u5ylrki81h" path="res://scripts/gdscript/egg.gd" id="1_qlus4"]
-[ext_resource type="Shader" uid="uid://jdjyutkvf7ep" path="res://shaders/outline.gdshader" id="2_34461"]
+[ext_resource type="Texture2D" uid="uid://cjqmym1i2sug3" path="res://images/shadows/shadow.png" id="2_34461"]
 [ext_resource type="Texture2D" uid="uid://dnpa4d85tfyed" path="res://images/Eggs/egg1.png" id="2_qlus4"]
+[ext_resource type="Shader" uid="uid://jdjyutkvf7ep" path="res://shaders/outline.gdshader" id="3_ifgqj"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_bdv8f"]
-shader = ExtResource("2_34461")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vh25c"]
+shader = ExtResource("3_ifgqj")
 shader_parameter/thickness = 1.0000000475
 shader_parameter/ring_count = 5
 shader_parameter/ring_offset = 0.0
-shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_color = Color(1, 1, 1, 1)
 shader_parameter/border_clipping_fix = true
 shader_parameter/aspect_ratio = 1.0
 shader_parameter/square_border = false
@@ -22,16 +23,14 @@ radius = 8.0
 [node name="Egg" type="Area2D" unique_id=1134672259 groups=["egg"]]
 script = ExtResource("1_qlus4")
 
-[node name="Shadow" type="Sprite2D" parent="." unique_id=139275681]
-self_modulate = Color(0, 0, 0, 0.627451)
+[node name="Shadow2" type="Sprite2D" parent="." unique_id=1500198120]
 texture_filter = 1
-position = Vector2(0, 10.000001)
-scale = Vector2(1, 0.271)
-texture = ExtResource("2_qlus4")
+position = Vector2(0, 6)
+texture = ExtResource("2_34461")
 
 [node name="Egg" type="Sprite2D" parent="." unique_id=2101922501]
 texture_filter = 1
-material = SubResource("ShaderMaterial_bdv8f")
+material = SubResource("ShaderMaterial_vh25c")
 texture = ExtResource("2_qlus4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2085043315]

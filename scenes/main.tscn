@@ -139,12 +139,6 @@ limit_smoothed = true
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
-[node name="Toddler" parent="." unique_id=1590420033 instance=ExtResource("2_sugp2")]
-position = Vector2(-71, -13)
-vision_angle_deg = 100.0
-min_roam_wait = 2.0
-max_roam_wait = 6.0
-
 [node name="Borders" type="Node" parent="." unique_id=212274016]
 
 [node name="Border" type="StaticBody2D" parent="Borders" unique_id=1004137362]
@@ -178,5 +172,57 @@ metadata/_edit_lock_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Borders/Border4" unique_id=318280894]
 shape = SubResource("WorldBoundaryShape2D_ommr8")
 
-[node name="Egg" parent="." unique_id=1134672259 instance=ExtResource("5_tbgi4")]
-position = Vector2(138, -105)
+[node name="Eggs" type="Node" parent="." unique_id=163848583]
+
+[node name="Egg" parent="Eggs" unique_id=1134672259 instance=ExtResource("5_tbgi4")]
+position = Vector2(264, -138)
+
+[node name="Egg2" parent="Eggs" unique_id=2136696954 instance=ExtResource("5_tbgi4")]
+position = Vector2(396, -298)
+
+[node name="Egg3" parent="Eggs" unique_id=1098596682 instance=ExtResource("5_tbgi4")]
+position = Vector2(156, -259)
+
+[node name="Egg4" parent="Eggs" unique_id=411579172 instance=ExtResource("5_tbgi4")]
+position = Vector2(-30, -291)
+
+[node name="Egg5" parent="Eggs" unique_id=1383560623 instance=ExtResource("5_tbgi4")]
+position = Vector2(135, -383)
+
+[node name="Egg7" parent="Eggs" unique_id=665534702 instance=ExtResource("5_tbgi4")]
+position = Vector2(336, -437)
+
+[node name="Egg11" parent="Eggs" unique_id=2041718230 instance=ExtResource("5_tbgi4")]
+position = Vector2(225, -443)
+
+[node name="Egg8" parent="Eggs" unique_id=1137220481 instance=ExtResource("5_tbgi4")]
+position = Vector2(348, -233)
+
+[node name="Egg9" parent="Eggs" unique_id=1699427314 instance=ExtResource("5_tbgi4")]
+position = Vector2(463, -216)
+
+[node name="Egg10" parent="Eggs" unique_id=248524502 instance=ExtResource("5_tbgi4")]
+position = Vector2(407, -147)
+
+[node name="Egg6" parent="Eggs" unique_id=1070589791 instance=ExtResource("5_tbgi4")]
+position = Vector2(256, -317)
+
+[node name="Toddlers" type="Node" parent="." unique_id=359919840]
+
+[node name="Toddler" parent="Toddlers" unique_id=1590420033 instance=ExtResource("2_sugp2")]
+position = Vector2(-168, -141)
+vision_angle_deg = 100.0
+min_roam_wait = 2.0
+max_roam_wait = 6.0
+
+[node name="Toddler2" parent="Toddlers" unique_id=1065281792 instance=ExtResource("2_sugp2")]
+position = Vector2(-228, 66)
+vision_angle_deg = 100.0
+min_roam_wait = 2.0
+max_roam_wait = 6.0
+
+[node name="Toddler3" parent="Toddlers" unique_id=398629925 instance=ExtResource("2_sugp2")]
+position = Vector2(48, 286)
+vision_angle_deg = 100.0
+min_roam_wait = 2.0
+max_roam_wait = 6.0

@@ -17,7 +17,8 @@ extends CharacterBody2D
 @export var danger_zone := 100.0
 @export var hearing_radius := 180.0
 @export var hear_min_speed := 25.0
-@export var sound_look_duration := 0.65
+@export var sound_look_duration := 1.0
+@export var sound_rehear_cooldown := 1.2
 
 @export_category("Roam")
 @export var min_roam_wait := 2.0
@@ -25,6 +26,13 @@ extends CharacterBody2D
 @export var max_random_pos := 250.0
 
 @export_range(0.0, 1.0) var look_only_chance := 0.5 
+
+@export_category("Bonus")
+@export var sugar_speed_bonus := 12.0
+@export var sugar_turn_bonus := 0.8
+@export var sugar_vision_bonus := 20.0
+@export var sugar_hearing_bonus := 15.0
+@export var max_sugar_stacks := 6
 
 @export_category("Misc")
 @export var player_radius := 0
@@ -34,59 +42,80 @@ var spotted_target: Node2D = null
 var nav_ready := false
 var waiting_to_roam := false
 var is_investigating := false
+var sugar_stacks := 0
 
+var heard_pos := Vector2.ZERO
 var heard_angle := 0.0
 var sound_look_timer := 0.0
+var heard_investigate_pending := false
+var sound_cooldown_timer := 0.0
 
 var idle_look_angle := 0.0
 var roam_wait_timer := 0.0
 var search_looks_left := 0.0
 var target_rot = 0
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
-	#wait for first frame to async
+	# Wait for navigation map to initialize
 	var map := navigation_agent.get_navigation_map()
 	while NavigationServer2D.map_get_iteration_id(map) == 0:
 		await get_tree().physics_frame
-		
-	for i in range(5) : await get_tree().physics_frame
-	
+
+	for i in range(5):
+		await get_tree().physics_frame
+
 	nav_ready = true
 	set_movement_target(roam())
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+
 func _physics_process(delta: float) -> void:
 	if not nav_ready or player == null:
 		return
+
+	if sound_cooldown_timer > 0.0:
+		sound_cooldown_timer = maxf(0.0, sound_cooldown_timer - delta)
 
 	var can_see_player := detect_see()
 	var heard_sound := check_hearing()
 
 	if sound_look_timer > 0.0:
 		sound_look_timer = maxf(0.0, sound_look_timer - delta)
+		if sound_look_timer == 0.0 and heard_investigate_pending and not can_see_player:
+			heard_investigate_pending = false
+			is_investigating = true
+			waiting_to_roam = false
+			roam_wait_timer = 0.0
+			search_looks_left = 0
+			sound_cooldown_timer = sound_rehear_cooldown
+			var nav_target := NavigationServer2D.map_get_closest_point(navigation_agent.get_navigation_map(), heard_pos)
+			set_movement_target(nav_target)
 
 	if can_see_player:
 		is_investigating = true
+		heard_investigate_pending = false
 		sound_look_timer = 0.0
 		search_looks_left = 0
 		waiting_to_roam = false
 		roam_wait_timer = 0.0
 		set_movement_target(spotted_target.global_position)
-		
-	elif heard_sound and sound_look_timer <= 0.0:
-		#look at a random direction when hearing a sound without breaking investigation state
-		heard_angle = randf_range(-PI, PI)
+
+	elif heard_sound and sound_look_timer <= 0.0 and not heard_investigate_pending and sound_cooldown_timer <= 0.0:
+		heard_pos = player.global_position
+		var dir_to_sound := heard_pos - global_position
+		if dir_to_sound.length_squared() > 0.0001:
+			heard_angle = dir_to_sound.angle()
 		sound_look_timer = sound_look_duration
-		
+		heard_investigate_pending = true
+
 	elif navigation_agent.is_navigation_finished():
 		if is_investigating:
 			is_investigating = false
 			search_looks_left = 2 #look twice left and right before roaming
 			waiting_to_roam = true
-			idle_look_angle = rotation + deg_to_rad(75.0) 
-			roam_wait_timer = 1
-			
+			idle_look_angle = rotation + deg_to_rad(75.0)
+			roam_wait_timer = 1.0
+
 		elif not waiting_to_roam:
 			waiting_to_roam = true
 			roam_wait_timer = randf_range(min_roam_wait, max_roam_wait)
@@ -105,12 +134,11 @@ func _physics_process(delta: float) -> void:
 					waiting_to_roam = false
 					set_movement_target(roam())
 
-
 	var current_speed := run_speed if (can_see_player or is_investigating) else walk_speed
 
-	#Movement and rotation
+	# Movement and rotation
 	if sound_look_timer > 0.0 and not can_see_player:
-		# Stop moving while turning to look at the heard sound
+		# Stop and turn toward the heard location for sound_look_duration (1.0s)
 		var stop_decay := 1.0 - exp(-deacceleration * delta)
 		velocity = velocity.move_toward(Vector2.ZERO, current_speed * stop_decay)
 
@@ -118,7 +146,7 @@ func _physics_process(delta: float) -> void:
 		rotation = lerp_angle(rotation, heard_angle, rot_decay)
 	elif not navigation_agent.is_navigation_finished():
 		var next_path_position: Vector2 = navigation_agent.get_next_path_position()
-		
+
 		var target_angle := global_position.direction_to(next_path_position).angle()
 		var rot_decay := 1.0 - exp(-turn_speed * delta)
 		rotation = lerp_angle(rotation, target_angle, rot_decay)
@@ -128,7 +156,6 @@ func _physics_process(delta: float) -> void:
 		var effective_speed := current_speed * align_factor
 
 		var move_decay := 1.0 - exp(-acceleration * delta)
-		
 		velocity = velocity.move_toward(Vector2.RIGHT.rotated(rotation) * effective_speed, current_speed * move_decay)
 	else:
 		var stop_decay := 1.0 - exp(-deacceleration * delta)
@@ -143,8 +170,9 @@ func _physics_process(delta: float) -> void:
 #sets toddler's target
 func set_movement_target(movement_target: Vector2):
 	navigation_agent.target_position = movement_target
-	
-## Check if player makes enough noise inside hearing_radius while not crouching
+
+
+##check if player makes enough noise inside hearing_radius while not crouching
 func check_hearing() -> bool:
 	if player == null or hearing_radius <= 0.0:
 		return false
@@ -163,6 +191,7 @@ func check_hearing() -> bool:
 
 	return player_speed > hear_min_speed
 
+
 ##figure out if the toddler sees anything
 func detect_see() -> bool:
 	if player == null:
@@ -174,7 +203,7 @@ func detect_see() -> bool:
 
 	#get player distance relative to toddler
 	var to_player := (player.global_position - global_position)
-	var distance := to_player.length() #makes the distance a scalar
+	var distance := to_player.length()
 	var can_see_player := false
 
 	if distance <= vision_range:
@@ -187,7 +216,7 @@ func detect_see() -> bool:
 			line_of_sight_ray.force_raycast_update()
 			can_see_player = line_of_sight_ray.is_colliding() and line_of_sight_ray.get_collider() == player
 	queue_redraw()
-	
+
 	#find nearest visible egg
 	var eggs := get_tree().get_nodes_in_group("egg")
 	var nearest_egg: Node2D = null
@@ -221,15 +250,16 @@ func detect_see() -> bool:
 		spotted_target = null
 		player_spotted = false
 
-	
 	return player_spotted
-	
+
+
 #get random position where to roam
 func roam() -> Vector2:
-	var random_offset := Vector2(randf_range(-max_random_pos,max_random_pos), randf_range(-max_random_pos,max_random_pos))
+	var random_offset := Vector2(randf_range(-max_random_pos, max_random_pos), randf_range(-max_random_pos, max_random_pos))
 	var raw_target := global_position + random_offset
 
 	return NavigationServer2D.map_get_closest_point(navigation_agent.get_navigation_map(), raw_target)
+
 
 #visualize the vision
 func _draw() -> void:
@@ -240,23 +270,11 @@ func _draw() -> void:
 	var cone_outer := Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.0)
 	var edge_color := Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.65)
 	var danger_fill := Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.14)
-	var hear_fill := Color(0.35, 0.78, 1.0, 0.06)
-	var hear_ring := Color(0.35, 0.78, 1.0, 0.45)
 
 	var has_cone := vision_angle_deg > 0.0 and vision_angle_deg < 360.0 and vision_range > 0.0
-	var fade_start := 0.8 # smoother gradient
+	var fade_start := 0.8
 
-	# draw larger noise hearing_radius
-	if hearing_radius > 0.0:
-		draw_circle(Vector2.ZERO, hearing_radius, hear_fill)
-		var hear_pts := PackedVector2Array()
-		var hear_steps := 56
-		for i in range(hear_steps + 1):
-			var a := TAU * float(i) / hear_steps
-			hear_pts.append(Vector2.RIGHT.rotated(a) * hearing_radius)
-		draw_polyline(hear_pts, hear_ring, 1.5, true)
-
-	# draw danger zonr
+	#draw danger zon
 	if danger_zone > 0.0:
 		draw_circle(Vector2.ZERO, danger_zone, danger_fill)
 		var ring_pts := PackedVector2Array()
@@ -266,7 +284,7 @@ func _draw() -> void:
 			ring_pts.append(Vector2.RIGHT.rotated(a) * danger_zone)
 		draw_polyline(ring_pts, edge_color, 1.5, true)
 
-	# draw cone vision C:
+	#draw cone vision
 	if has_cone:
 		var steps := 36
 		var inner_r := vision_range * fade_start
@@ -281,7 +299,6 @@ func _draw() -> void:
 			var dir1 := Vector2.RIGHT.rotated(a1)
 			var dir2 := Vector2.RIGHT.rotated(a2)
 
-
 			draw_primitive(
 				PackedVector2Array([
 					Vector2.ZERO,
@@ -292,7 +309,6 @@ func _draw() -> void:
 				PackedColorArray([cone_inner, cone_inner, cone_inner, cone_inner]),
 				PackedVector2Array()
 			)
-
 
 			draw_primitive(
 				PackedVector2Array([
@@ -316,5 +332,15 @@ func _draw() -> void:
 		draw_polyline(cone_outline, Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.25), 1.5, true)
 
 
-func type():
-	return "toddler"
+func sugar_up() -> void:
+	if sugar_stacks >= max_sugar_stacks:
+		return
+
+	sugar_stacks += 1
+	walk_speed += sugar_speed_bonus
+	run_speed += sugar_speed_bonus * 1.5
+	turn_speed += sugar_turn_bonus
+	vision_range += sugar_vision_bonus
+	hearing_radius += sugar_hearing_bonus
+
+	modulate = Color(1.0, max(0.45, 1.0 - sugar_stacks * 0.1), max(0.45, 1.0 - sugar_stacks * 0.1), 1.0)
