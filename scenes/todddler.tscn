@@ -9,6 +9,7 @@ size = Vector2(128, 129)
 [node name="Toddler" type="CharacterBody2D" unique_id=1590420033]
 motion_mode = 1
 script = ExtResource("1_603wq")
+walk_speed = 100
 run_speed = 150
 vision_range = 350.0
 vision_angle_deg = 100.0

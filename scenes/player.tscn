@@ -9,7 +9,6 @@ size = Vector2(128, 128)
 [node name="Player" type="CharacterBody2D" unique_id=614712099 groups=["player"]]
 motion_mode = 1
 script = ExtResource("1_3vyb7")
-speed = 300
 turn_speed = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2139587127]

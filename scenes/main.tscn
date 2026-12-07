@@ -99,7 +99,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"default",
-"speed": 10.0
+"speed": 5.0
 }]
 
 [node name="main" type="Node2D" unique_id=549367500]
@@ -115,7 +115,7 @@ tile_set = SubResource("TileSet_md3au")
 position = Vector2(217, 494)
 
 [node name="Toddler" parent="." unique_id=1590420033 instance=ExtResource("2_sugp2")]
-position = Vector2(479, 157)
+position = Vector2(850, 452)
 
 [node name="Egg" parent="." unique_id=1134672259 instance=ExtResource("4_jyhfs")]
 position = Vector2(368, 152)
