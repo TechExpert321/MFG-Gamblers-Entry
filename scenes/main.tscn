@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://driwoam7lrv44" path="res://images/Tiles/grass.png" id="2_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://cyyv5r3qio1b3" path="res://images/Tiles/raised_platforms.png" id="3_tefeu"]
 [ext_resource type="PackedScene" uid="uid://2ysq1w0hxhj5" path="res://scenes/egg.tscn" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://cqx7fa8nw3qs4" path="res://images/UI Art/cracked_egg.png" id="5_tefeu"]
+[ext_resource type="Texture2D" uid="uid://c5ebv35k6rhet" path="res://images/UI Art/golden_egg-Sheet.png" id="6_o6xl0"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_tbgi4"]
 vertices = PackedVector2Array(566, 281.8203, 566, 415.8203, 530.3594, 398, 1190, 10, 1190, 662, 826, 558.1797, 826, 281.8203, 477.64063, 398, 770.3594, 254, 10, 10, 621.6406, 254, 10, 662, 422, 425.8203, 770.3594, 586, 477.64063, 586, 422, 558.1797)
@@ -236,6 +238,56 @@ terrain_set_0/terrain_0/name = "Cliffs"
 terrain_set_0/terrain_0/color = Color(0, 0, 1, 1)
 sources/0 = SubResource("TileSetAtlasSource_o6xl0")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_tefeu"]
+atlas = ExtResource("6_o6xl0")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6xl0"]
+atlas = ExtResource("6_o6xl0")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tipki"]
+atlas = ExtResource("6_o6xl0")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85g3d"]
+atlas = ExtResource("6_o6xl0")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_choun"]
+atlas = ExtResource("6_o6xl0")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ya4ey"]
+atlas = ExtResource("6_o6xl0")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_md3au"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tefeu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6xl0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tipki")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85g3d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_choun")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ya4ey")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
 [node name="main" type="Node2D" unique_id=549367500]
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=2108710021]
@@ -256,10 +308,31 @@ tile_set = SubResource("TileSet_sf3j8")
 
 [node name="Player" parent="." unique_id=614712099 instance=ExtResource("1_0wfyh")]
 position = Vector2(217, 494)
-turn_speed = 0
 
 [node name="Toddler" parent="." unique_id=1590420033 instance=ExtResource("2_sugp2")]
-position = Vector2(163, 151)
+position = Vector2(850, 452)
 
 [node name="Egg" parent="." unique_id=1134672259 instance=ExtResource("4_jyhfs")]
 position = Vector2(368, 152)
+
+[node name="CrackedEgg" type="Sprite2D" parent="." unique_id=1508507563]
+texture_filter = 1
+position = Vector2(190, 58.000004)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("5_tefeu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=578570399]
+texture_filter = 1
+position = Vector2(47, 58)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_md3au")
+autoplay = "default"
+frame_progress = 0.14707655
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1639204043]
+texture_filter = 1
+position = Vector2(118, 58)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_md3au")
+autoplay = "default"
+frame_progress = 0.82436603
