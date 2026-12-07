@@ -7,8 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://2ysq1w0hxhj5" path="res://scenes/egg.tscn" id="5_tbgi4"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_ommr8"]
-vertices = PackedVector2Array(127, -127.53906, 127, -171.90625, 1149.0234, -1025.9688, 1152.9688, 978.9375, -1233.9297, -1022.02344, 98.85156, -183, -1225.0625, 970.0469, 99.75, -113, 61.578125, -113, -209, -175.53906, 33, -122.46875, -236.25, -161, 95, -184.22656, 79, -183.32813, 79, -189.85156, -241, -232.22656, -257, -231.32813, -257, -237.85156, 95, -183, 33, -171.72656, -209, -219.90625, -237.14844, -231, -241, -231, -303, -219.72656, -303, -170.46875, -274.42188, -161)
-polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(4, 2, 1, 5), PackedInt32Array(0, 3, 6, 7), PackedInt32Array(8, 7, 6), PackedInt32Array(9, 10, 8, 6, 11), PackedInt32Array(12, 13, 14), PackedInt32Array(15, 16, 17), PackedInt32Array(5, 18, 12), PackedInt32Array(4, 5, 12, 14), PackedInt32Array(4, 14, 19, 20, 21), PackedInt32Array(21, 22, 15), PackedInt32Array(9, 20, 19, 10), PackedInt32Array(4, 21, 15, 17), PackedInt32Array(4, 17, 23), PackedInt32Array(6, 4, 23, 24), PackedInt32Array(25, 11, 6), PackedInt32Array(25, 6, 24)])
+vertices = PackedVector2Array(-81, -111.53906, 61.578125, -113, 99.75, -113, -1225.0625, 970.0469, -108.25, -97, -143, -187.72656, -143, -175, -159, -175, -209, -175.53906, -209, -219.90625, 33, -122.46875, 127, -127.53906, 127, -171.90625, 1149.0234, -1025.9688, 1152.9688, 978.9375, -1233.9297, -1022.02344, 98.85156, -183, -146.42188, -97, -175, -106.46875, -81, -187.90625, 33, -171.72656, 95, -184.22656, 79, -183.32813, 79, -189.85156, -241, -232.22656, -257, -231.32813, -257, -237.85156, 95, -183, -127, -206.03125, -237.14844, -231, -241, -231, -159, -162.03125, -175, -155.72656, -236.25, -161, -127, -194.03125, -303, -219.72656, -303, -170.46875, -274.42188, -161)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3, 4), PackedInt32Array(5, 6, 7, 8, 9), PackedInt32Array(10, 1, 0), PackedInt32Array(11, 12, 13, 14), PackedInt32Array(15, 13, 12, 16), PackedInt32Array(11, 14, 3, 2), PackedInt32Array(17, 4, 3), PackedInt32Array(18, 17, 3), PackedInt32Array(10, 0, 19, 20), PackedInt32Array(21, 22, 23), PackedInt32Array(24, 25, 26), PackedInt32Array(16, 27, 21), PackedInt32Array(15, 16, 21, 23), PackedInt32Array(15, 23, 20, 19, 28), PackedInt32Array(29, 30, 24), PackedInt32Array(8, 7, 31, 32, 33), PackedInt32Array(15, 28, 34, 5, 9), PackedInt32Array(15, 9, 29), PackedInt32Array(15, 29, 24, 26), PackedInt32Array(15, 26, 35), PackedInt32Array(3, 15, 35, 36), PackedInt32Array(18, 3, 36, 37), PackedInt32Array(18, 37, 33, 32)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(1164, -1041, -1249, -1037, -1240, 985, 1168, 994)])
 agent_radius = 15.0
 
@@ -39,7 +39,7 @@ texture = ExtResource("2_jyhfs")
 3:2/0 = 0
 3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, -0.5395756, -8, 8)
 1:4/0 = 0
-1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, 0, 8, 8, -8, 8)
 2:4/0 = 0
 2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 1:5/0 = 0
@@ -49,7 +49,7 @@ texture = ExtResource("2_jyhfs")
 1:7/0 = 0
 1:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:7/0 = 0
-2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 0, 8, 8, -8, 8)
 1:8/0 = 0
 1:8/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 2:8/0 = 0
@@ -115,7 +115,7 @@ navigation_polygon = SubResource("NavigationPolygon_ommr8")
 z_index = 1
 y_sort_enabled = true
 texture_filter = 1
-tile_map_data = PackedByteArray("AADv//T/AAABAAIAAADw//T/AAACAAIAAADx//T/AAADAAIAAADu//T/AAAAAAIAAADu//P/AAAAAAEAAADu//L/AAAAAAAAAADv//L/AAABAAAAAADv//P/AAABAAEAAADw//L/AAACAAAAAADw//P/AAACAAEAAADx//L/AAADAAAAAADx//P/AAADAAEAAAADAPX/AAAAAAAAAAADAPb/AAAAAAEAAAADAPf/AAAAAAIAAAAEAPX/AAABAAAAAAAEAPb/AAABAAEAAAAEAPf/AAABAAIAAAAFAPX/AAACAAAAAAAFAPb/AAACAAEAAAAFAPf/AAACAAIAAAAGAPX/AAADAAAAAAAGAPb/AAADAAEAAAAGAPf/AAADAAIAAAA=")
+tile_map_data = PackedByteArray("AADv//T/AAABAAIAAADw//T/AAACAAIAAADx//T/AAADAAIAAADu//T/AAAAAAIAAADu//P/AAAAAAEAAADu//L/AAAAAAAAAADv//L/AAABAAAAAADv//P/AAABAAEAAADw//L/AAACAAAAAADw//P/AAACAAEAAADx//L/AAADAAAAAADx//P/AAADAAEAAAADAPX/AAAAAAAAAAADAPb/AAAAAAEAAAADAPf/AAAAAAIAAAAEAPX/AAABAAAAAAAEAPb/AAABAAEAAAAEAPf/AAABAAIAAAAFAPX/AAACAAAAAAAFAPb/AAACAAEAAAAFAPf/AAACAAIAAAAGAPX/AAADAAAAAAAGAPb/AAADAAEAAAAGAPf/AAADAAIAAAD2//b/AAAAAAAAAAD2//f/AAAAAAEAAAD2//j/AAAAAAIAAAD3//b/AAABAAQAAAD3//f/AAABAAUAAAD3//j/AAABAAIAAAD4//T/AAAAAAAAAAD5//T/AAADAAAAAAD5//X/AAADAAEAAAD5//b/AAADAAEAAAD5//f/AAADAAEAAAD5//j/AAADAAIAAAD4//j/AAACAAIAAAD4//X/AAAAAAEAAAD4//b/AAAAAAEAAAD4//f/AAACAAUAAAA=")
 tile_set = SubResource("TileSet_md3au")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1879196785]
