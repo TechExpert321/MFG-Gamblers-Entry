@@ -11,10 +11,13 @@ extends CharacterBody2D
 @export var acceleration := 5
 @export var deacceleration := 3
 
-@export_category("Vision")
+@export_category("Vision & Hearing")
 @export var vision_range := 250.0
 @export var vision_angle_deg := 60.0
 @export var danger_zone := 100.0
+@export var hearing_radius := 180.0
+@export var hear_min_speed := 25.0
+@export var sound_look_duration := 0.65
 
 @export_category("Roam")
 @export var min_roam_wait := 2.0
@@ -24,13 +27,16 @@ extends CharacterBody2D
 @export_range(0.0, 1.0) var look_only_chance := 0.5 
 
 @export_category("Misc")
-@export var player_radius := 40
+@export var player_radius := 0
 
 var player_spotted := false
 var spotted_target: Node2D = null
 var nav_ready := false
 var waiting_to_roam := false
 var is_investigating := false
+
+var heard_angle := 0.0
+var sound_look_timer := 0.0
 
 var idle_look_angle := 0.0
 var roam_wait_timer := 0.0
@@ -55,13 +61,23 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var can_see_player := detect_see()
+	var heard_sound := check_hearing()
+
+	if sound_look_timer > 0.0:
+		sound_look_timer = maxf(0.0, sound_look_timer - delta)
 
 	if can_see_player:
 		is_investigating = true
+		sound_look_timer = 0.0
 		search_looks_left = 0
 		waiting_to_roam = false
 		roam_wait_timer = 0.0
 		set_movement_target(spotted_target.global_position)
+		
+	elif heard_sound and sound_look_timer <= 0.0:
+		#look at a random direction when hearing a sound without breaking investigation state
+		heard_angle = randf_range(-PI, PI)
+		sound_look_timer = sound_look_duration
 		
 	elif navigation_agent.is_navigation_finished():
 		if is_investigating:
@@ -93,7 +109,14 @@ func _physics_process(delta: float) -> void:
 	var current_speed := run_speed if (can_see_player or is_investigating) else walk_speed
 
 	#Movement and rotation
-	if not navigation_agent.is_navigation_finished():
+	if sound_look_timer > 0.0 and not can_see_player:
+		# Stop moving while turning to look at the heard sound
+		var stop_decay := 1.0 - exp(-deacceleration * delta)
+		velocity = velocity.move_toward(Vector2.ZERO, current_speed * stop_decay)
+
+		var rot_decay := 1.0 - exp(-turn_speed * delta)
+		rotation = lerp_angle(rotation, heard_angle, rot_decay)
+	elif not navigation_agent.is_navigation_finished():
 		var next_path_position: Vector2 = navigation_agent.get_next_path_position()
 		
 		var target_angle := global_position.direction_to(next_path_position).angle()
@@ -120,6 +143,25 @@ func _physics_process(delta: float) -> void:
 #sets toddler's target
 func set_movement_target(movement_target: Vector2):
 	navigation_agent.target_position = movement_target
+	
+## Check if player makes enough noise inside hearing_radius while not crouching
+func check_hearing() -> bool:
+	if player == null or hearing_radius <= 0.0:
+		return false
+
+	if bool(player.get("is_crouching")):
+		return false
+
+	var to_player := player.global_position - global_position
+	var distance := to_player.length()
+	if (distance - player_radius) >= hearing_radius:
+		return false
+
+	var player_speed := 0.0
+	if "velocity" in player:
+		player_speed = player.velocity.length()
+
+	return player_speed > hear_min_speed
 
 ##figure out if the toddler sees anything
 func detect_see() -> bool:
@@ -168,7 +210,7 @@ func detect_see() -> bool:
 					nearest_egg_dist = egg_dist
 					nearest_egg = egg
 
-	#decide result (player takes priority over egg)
+	#decide result
 	if can_see_player:
 		spotted_target = player
 		player_spotted = true
@@ -198,9 +240,21 @@ func _draw() -> void:
 	var cone_outer := Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.0)
 	var edge_color := Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.65)
 	var danger_fill := Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.14)
+	var hear_fill := Color(0.35, 0.78, 1.0, 0.06)
+	var hear_ring := Color(0.35, 0.78, 1.0, 0.45)
 
 	var has_cone := vision_angle_deg > 0.0 and vision_angle_deg < 360.0 and vision_range > 0.0
 	var fade_start := 0.8 # smoother gradient
+
+	# draw larger noise hearing_radius
+	if hearing_radius > 0.0:
+		draw_circle(Vector2.ZERO, hearing_radius, hear_fill)
+		var hear_pts := PackedVector2Array()
+		var hear_steps := 56
+		for i in range(hear_steps + 1):
+			var a := TAU * float(i) / hear_steps
+			hear_pts.append(Vector2.RIGHT.rotated(a) * hearing_radius)
+		draw_polyline(hear_pts, hear_ring, 1.5, true)
 
 	# draw danger zonr
 	if danger_zone > 0.0:
