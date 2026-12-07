@@ -4,6 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://b2c6c7mwrk0xx" path="res://images/Tiles/grass_and_dirt.png" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://ir7asd4b0vsa" path="res://scenes/todddler.tscn" id="2_sugp2"]
 [ext_resource type="Texture2D" uid="uid://dc5jdrucsm2in" path="res://images/Tiles/raised_platforms (1).png" id="2_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://ir7asd4b0vsa" path="res://scenes/toddler.tscn" id="2_sugp2"]
+[ext_resource type="Texture2D" uid="uid://driwoam7lrv44" path="res://images/Tiles/grass.png" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://2ysq1w0hxhj5" path="res://scenes/egg.tscn" id="4_jyhfs"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_tbgi4"]
@@ -146,12 +148,32 @@ texture = ExtResource("1_sugp2")
 3:3/0/terrains_peering_bit/top_left_corner = 0
 3:3/0/terrains_peering_bit/top_side = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tefeu"]
+texture = ExtResource("2_tbgi4")
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_md3au"]
 physics_layer_0/collision_layer = 1
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Grass"
 terrain_set_0/terrain_0/color = Color(0.32797042, 0.24771002, 0.8690357, 1)
 sources/0 = SubResource("TileSetAtlasSource_jyhfs")
+sources/1 = SubResource("TileSetAtlasSource_tefeu")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tefeu"]
 texture = ExtResource("2_tbgi4")
