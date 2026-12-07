@@ -214,15 +214,18 @@ position = Vector2(-168, -141)
 vision_angle_deg = 100.0
 min_roam_wait = 2.0
 max_roam_wait = 6.0
+sugar_speed_bonus = 10.0
 
 [node name="Toddler2" parent="Toddlers" unique_id=1065281792 instance=ExtResource("2_sugp2")]
 position = Vector2(-228, 66)
 vision_angle_deg = 100.0
 min_roam_wait = 2.0
 max_roam_wait = 6.0
+sugar_speed_bonus = 10.0
 
 [node name="Toddler3" parent="Toddlers" unique_id=398629925 instance=ExtResource("2_sugp2")]
 position = Vector2(48, 286)
 vision_angle_deg = 100.0
 min_roam_wait = 2.0
 max_roam_wait = 6.0
+sugar_speed_bonus = 2.0
