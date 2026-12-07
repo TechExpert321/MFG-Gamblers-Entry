@@ -74,12 +74,13 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
-size = Vector2(128, 86.666664)
+size = Vector2(128, 107.33333)
 
 [node name="Player" type="CharacterBody2D" unique_id=614712099 groups=["player"]]
+z_index = 1
 motion_mode = 1
 script = ExtResource("1_3vyb7")
-speed = 100
+speed = 125
 turn_speed = 0
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=260070883]
@@ -90,12 +91,6 @@ autoplay = "idle"
 frame_progress = 0.7695436
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1063963192]
-position = Vector2(0, 2.9999998)
-scale = Vector2(0.1, 0.3)
+position = Vector2(0, 5.583333)
+scale = Vector2(0.1, 0.25)
 shape = SubResource("RectangleShape2D_g2els")
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1923715226]
-zoom = Vector2(3, 3)
-process_callback = 0
-position_smoothing_enabled = true
-position_smoothing_speed = 8.0

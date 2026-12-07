@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-
 @onready var line_of_sight_ray: RayCast2D = $LineOfSightRay
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
@@ -26,7 +25,6 @@ extends CharacterBody2D
 
 @export_category("Misc")
 @export var player_radius := 40
-
 
 var player_spotted := false
 var spotted_target: Node2D = null
@@ -91,7 +89,7 @@ func _physics_process(delta: float) -> void:
 					waiting_to_roam = false
 					set_movement_target(roam())
 
-	#Run while seeing the player OR sprinting to their last seen position
+
 	var current_speed := run_speed if (can_see_player or is_investigating) else walk_speed
 
 	#Movement and rotation
@@ -119,7 +117,6 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 
-
 #sets toddler's target
 func set_movement_target(movement_target: Vector2):
 	navigation_agent.target_position = movement_target
@@ -133,9 +130,9 @@ func detect_see() -> bool:
 	var half_cone_rad := deg_to_rad(vision_angle_deg * 0.5)
 	var cos_half_cone := cos(half_cone_rad)
 
-	# Check player
+	#get player distance relative to toddler
 	var to_player := player.global_position - global_position
-	var distance := to_player.length()
+	var distance := to_player.length() #makes the distance a scalar
 	var can_see_player := false
 
 	if distance <= vision_range:
@@ -195,64 +192,74 @@ func roam() -> Vector2:
 #visualize the vision
 func _draw() -> void:
 	var half_angle := deg_to_rad(vision_angle_deg * 0.5)
-	var base_rgb := Color(1, 0.2, 0.2) if player_spotted else Color(1, 1, 0.3)
+	var base_rgb := Color(1.0, 0.22, 0.22) if player_spotted else Color(1.0, 0.92, 0.25)
 
-	var solid_color := Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.3)
-	var fade_color := Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.0)
-	var fade_start := 0.8
+	var cone_inner := Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.28)
+	var cone_outer := Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.0)
+	var edge_color := Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.65)
+	var danger_fill := Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.14)
 
 	var has_cone := vision_angle_deg > 0.0 and vision_angle_deg < 360.0 and vision_range > 0.0
+	var fade_start := 0.8 # smoother gradient
 
+	# draw danger zonr
+	if danger_zone > 0.0:
+		draw_circle(Vector2.ZERO, danger_zone, danger_fill)
+		var ring_pts := PackedVector2Array()
+		var ring_steps := 48
+		for i in range(ring_steps + 1):
+			var a := TAU * float(i) / ring_steps
+			ring_pts.append(Vector2.RIGHT.rotated(a) * danger_zone)
+		draw_polyline(ring_pts, edge_color, 1.5, true)
+
+	# draw cone vision C:
 	if has_cone:
-		var steps := 32
-
-		var effective_range := maxf(vision_range, danger_zone)
-		var inner_dist := effective_range * fade_start
+		var steps := 36
+		var inner_r := vision_range * fade_start
+		var cone_outline := PackedVector2Array()
 
 		for i in range(steps):
-			var a1: float = lerp(-half_angle, half_angle, float(i) / steps)
-			var a2: float = lerp(-half_angle, half_angle, float(i + 1) / steps)
+			var t1 := float(i) / steps
+			var t2 := float(i + 1) / steps
+			var a1 := lerpf(-half_angle, half_angle, t1)
+			var a2 := lerpf(-half_angle, half_angle, t2)
 
 			var dir1 := Vector2.RIGHT.rotated(a1)
 			var dir2 := Vector2.RIGHT.rotated(a2)
 
-			var p1_in := dir1 * inner_dist
-			var p2_in := dir2 * inner_dist
-			var p1_out := dir1 * effective_range
-			var p2_out := dir2 * effective_range
 
 			draw_primitive(
-				PackedVector2Array([Vector2.ZERO, p1_in, p2_in]),
-				PackedColorArray([solid_color, solid_color, solid_color]),
-				PackedVector2Array()
-			)
-			draw_primitive(
-				PackedVector2Array([p1_in, p1_out, p2_out]),
-				PackedColorArray([solid_color, fade_color, fade_color]),
-				PackedVector2Array()
-			)
-			draw_primitive(
-				PackedVector2Array([p1_in, p2_out, p2_in]),
-				PackedColorArray([solid_color, fade_color, solid_color]),
+				PackedVector2Array([
+					Vector2.ZERO,
+					dir1 * inner_r,
+					dir2 * inner_r,
+					Vector2.ZERO
+				]),
+				PackedColorArray([cone_inner, cone_inner, cone_inner, cone_inner]),
 				PackedVector2Array()
 			)
 
 
-	if danger_zone > 0.0:
-		if not has_cone:
-			draw_circle(Vector2.ZERO, danger_zone, solid_color)
-		else:
-			
-			var circle_poly := PackedVector2Array([Vector2.ZERO])
-			var circle_steps := 48
-			var start_a := half_angle
-			var end_a := TAU - half_angle
+			draw_primitive(
+				PackedVector2Array([
+					dir1 * inner_r,
+					dir1 * vision_range,
+					dir2 * vision_range,
+					dir2 * inner_r
+				]),
+				PackedColorArray([cone_inner, cone_outer, cone_outer, cone_inner]),
+				PackedVector2Array()
+			)
 
-			for i in range(circle_steps + 1):
-				var a: float = lerp(start_a, end_a, float(i) / circle_steps)
-				circle_poly.append(Vector2.RIGHT.rotated(a) * danger_zone)
+			cone_outline.append(dir1 * vision_range)
 
-			draw_colored_polygon(circle_poly, solid_color)
+		cone_outline.append(Vector2.RIGHT.rotated(half_angle) * vision_range)
+
+		var left_edge := PackedVector2Array([Vector2.ZERO, Vector2.RIGHT.rotated(-half_angle) * vision_range])
+		var right_edge := PackedVector2Array([Vector2.ZERO, Vector2.RIGHT.rotated(half_angle) * vision_range])
+		draw_polyline(left_edge, edge_color, 1.5, true)
+		draw_polyline(right_edge, edge_color, 1.5, true)
+		draw_polyline(cone_outline, Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.25), 1.5, true)
 
 
 func type():
