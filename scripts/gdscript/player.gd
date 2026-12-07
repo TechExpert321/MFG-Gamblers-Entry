@@ -4,8 +4,8 @@ extends CharacterBody2D
 
 @export var speed := 200
 @export var turn_speed := 20
-@export var acceleration := 7
-@export var deacceleration := 7
+@export var acceleration := 1400
+@export var deacceleration := 1400
 
 func _physics_process(delta: float) -> void:
 	#movement
@@ -17,17 +17,11 @@ func _physics_process(delta: float) -> void:
 		sprite_2d.flip_h = true
 	
 	if dir:
-		var decay := 1.0 - exp(-acceleration * delta)
-		velocity = velocity.move_toward(dir.normalized() * speed, speed * decay)
-		
+		velocity = velocity.move_toward(dir.normalized() * speed, acceleration * delta)
 		sprite_2d.play("run")
-		Globals.is_moving = true
-		Globals.player_coords = global_position
 	else:
-		var decay := 1.0 - exp(-deacceleration * delta)
-		velocity = velocity.move_toward(Vector2.ZERO, speed * decay)
+		velocity = velocity.move_toward(Vector2.ZERO, deacceleration * delta)
 		sprite_2d.play("idle")
-		Globals.is_moving = false
 	
 	rotate_to_mouse(delta)
 	move_and_slide()
