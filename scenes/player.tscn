@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bymg40woi1dmv" path="res://scripts/gdscript/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://jm1cmb374w7l" path="res://images/player/idle-Sheet.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://cy7v0grw2l4c4" path="res://images/player/walk_left-Sheet.png" id="4_dqkch"]
+[ext_resource type="Texture2D" uid="uid://bsddyrrukeomj" path="res://images/player/sneak-Sheet.png" id="4_qlg0r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
 atlas = ExtResource("2_qhqgy")
@@ -35,6 +36,14 @@ region = Rect2(64, 0, 32, 45)
 [sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
 atlas = ExtResource("4_dqkch")
 region = Rect2(96, 0, 32, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(0, 0, 32, 45)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
+atlas = ExtResource("4_qlg0r")
+region = Rect2(32, 0, 32, 45)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_87ih8"]
 animations = [{
@@ -70,7 +79,18 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run",
-"speed": 7.0
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smehm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
+}],
+"loop": 1,
+"name": &"sneak",
+"speed": 5.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0465s"]
@@ -87,9 +107,9 @@ crouch_speed = 75.0
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=260070883]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_87ih8")
-animation = &"run"
+animation = &"sneak"
 autoplay = "idle"
-frame_progress = 0.4333025
+frame_progress = 0.79303265
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1063963192]
 position = Vector2(0, 12)

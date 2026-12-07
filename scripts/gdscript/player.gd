@@ -30,7 +30,10 @@ func _physics_process(delta: float) -> void:
 
 	if dir != Vector2.ZERO:
 		velocity = velocity.move_toward(dir.normalized() * current_speed, acceleration * delta)
-		sprite_2d.play("run")
+		if is_crouching:
+			sprite_2d.play("sneak")
+		else:
+			sprite_2d.play("run")
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, deacceleration * delta)
 		sprite_2d.play("idle")
