@@ -81,6 +81,7 @@ z_index = 1
 y_sort_enabled = true
 motion_mode = 1
 script = ExtResource("1_3vyb7")
+speed = 115.0
 crouch_speed = 75.0
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=260070883]
@@ -88,7 +89,7 @@ texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_87ih8")
 animation = &"run"
 autoplay = "idle"
-frame_progress = 0.7695436
+frame_progress = 0.4333025
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1063963192]
 position = Vector2(0, 12)
