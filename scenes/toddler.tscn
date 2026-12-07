@@ -3,17 +3,19 @@
 [ext_resource type="Script" uid="uid://cd7mbeb17ut4a" path="res://scripts/gdscript/todddler.gd" id="1_603wq"]
 [ext_resource type="Texture2D" uid="uid://n7w24x37bhtd" path="res://images/icon.svg" id="2_4shjy"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sf3j8"]
-size = Vector2(128, 129)
+[sub_resource type="CircleShape2D" id="CircleShape2D_0465s"]
+radius = 76.105194
 
 [node name="Toddler" type="CharacterBody2D" unique_id=1590420033]
 motion_mode = 1
+wall_min_slide_angle = 0.0
 script = ExtResource("1_603wq")
 vision_range = 150.0
+vision_angle_deg = 90.0
 danger_zone = 50.0
 min_roam_wait = 1.0
 max_roam_wait = 3.0
-player_radius = 10
+player_radius = 15
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1612001106]
 modulate = Color(1, 0, 0, 1)
@@ -22,11 +24,11 @@ texture = ExtResource("2_4shjy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=328150368]
 position = Vector2(0, 2.9802322e-08)
-scale = Vector2(0.3, 0.3)
-shape = SubResource("RectangleShape2D_sf3j8")
+scale = Vector2(0.25, 0.25)
+shape = SubResource("CircleShape2D_0465s")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=688887399]
-path_postprocessing = 1
+path_desired_distance = 14.0
 debug_enabled = true
 
 [node name="LineOfSightRay" type="RayCast2D" parent="." unique_id=1949644780]

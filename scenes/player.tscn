@@ -73,8 +73,8 @@ animations = [{
 "speed": 7.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
-size = Vector2(128, 107.33333)
+[sub_resource type="CircleShape2D" id="CircleShape2D_0465s"]
+radius = 7.071068
 
 [node name="Player" type="CharacterBody2D" unique_id=614712099 groups=["player"]]
 z_index = 1
@@ -91,6 +91,5 @@ autoplay = "idle"
 frame_progress = 0.7695436
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1063963192]
-position = Vector2(0, 5.583333)
-scale = Vector2(0.1, 0.25)
-shape = SubResource("RectangleShape2D_g2els")
+position = Vector2(0, 12)
+shape = SubResource("CircleShape2D_0465s")
