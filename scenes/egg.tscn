@@ -17,7 +17,7 @@ shader_parameter/offset = Vector2(0, 0)
 shader_parameter/max_or_add = false
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_sf3j8"]
-radius = 27.294687
+radius = 8.0
 
 [node name="Egg" type="Area2D" unique_id=1134672259 groups=["egg"]]
 script = ExtResource("1_qlus4")
@@ -25,14 +25,13 @@ script = ExtResource("1_qlus4")
 [node name="Shadow" type="Sprite2D" parent="." unique_id=139275681]
 self_modulate = Color(0, 0, 0, 0.627451)
 texture_filter = 1
-position = Vector2(0, 26)
-scale = Vector2(3, 0.81249994)
+position = Vector2(0, 10.000001)
+scale = Vector2(1, 0.271)
 texture = ExtResource("2_qlus4")
 
 [node name="Egg" type="Sprite2D" parent="." unique_id=2101922501]
 texture_filter = 1
 material = SubResource("ShaderMaterial_bdv8f")
-scale = Vector2(3, 3)
 texture = ExtResource("2_qlus4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2085043315]

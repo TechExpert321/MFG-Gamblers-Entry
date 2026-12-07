@@ -22,14 +22,14 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	time_passed += delta
 
-	var frequency: float = 5.0  #speed
-	var amplitude: float = 2.0  #height
+	var frequency: float = 3.0  #speed
+	var amplitude: float = 0.5  #height
 	
 	#makes a wave
 	var wave: float = sin(time_passed * frequency)
 
 	egg.position.y = start_y + wave * amplitude
-	shadow.scale.x = start_scale_x + wave * 0.2
+	shadow.scale.x = start_scale_x + wave * 0.1
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player"):

@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@onready var toddler_see: Node2D = %"Toddler See"
+
 @onready var line_of_sight_ray: RayCast2D = $LineOfSightRay
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("player")

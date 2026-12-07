@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dmnp8skljnj71"]
 
 [ext_resource type="Script" uid="uid://bymg40woi1dmv" path="res://scripts/gdscript/player.gd" id="1_3vyb7"]
-[ext_resource type="Texture2D" uid="uid://n7w24x37bhtd" path="res://images/icon.svg" id="2_g2els"]
 [ext_resource type="Texture2D" uid="uid://jm1cmb374w7l" path="res://images/player/idle-Sheet.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://cy7v0grw2l4c4" path="res://images/player/walk_left-Sheet.png" id="4_dqkch"]
 
@@ -20,10 +19,6 @@ region = Rect2(64, 0, 32, 45)
 [sub_resource type="AtlasTexture" id="AtlasTexture_fjrip"]
 atlas = ExtResource("2_qhqgy")
 region = Rect2(96, 0, 32, 45)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_smehm"]
-atlas = ExtResource("2_g2els")
-region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ur7pv"]
 atlas = ExtResource("4_dqkch")
@@ -62,14 +57,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_smehm")
-}],
-"loop": 1,
-"name": &"remove_if_needed",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
 "texture": SubResource("AtlasTexture_ur7pv")
 }, {
 "duration": 1.0,
@@ -82,25 +69,33 @@ animations = [{
 "texture": SubResource("AtlasTexture_3v2ag")
 }],
 "loop": 1,
-"name": &"run_left",
-"speed": 6.0
+"name": &"run",
+"speed": 7.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g2els"]
-size = Vector2(128, 128)
+size = Vector2(128, 86.666664)
 
 [node name="Player" type="CharacterBody2D" unique_id=614712099 groups=["player"]]
 motion_mode = 1
 script = ExtResource("1_3vyb7")
+speed = 100
 turn_speed = 0
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=260070883]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_87ih8")
-animation = &"run_left"
-autoplay = "remove_if_needed"
-frame = 3
-frame_progress = 0.6504617
+animation = &"run"
+autoplay = "idle"
+frame_progress = 0.7695436
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1063963192]
+position = Vector2(0, 2.9999998)
+scale = Vector2(0.1, 0.3)
 shape = SubResource("RectangleShape2D_g2els")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1923715226]
+zoom = Vector2(3, 3)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
