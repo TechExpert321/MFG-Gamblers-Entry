@@ -1,5 +1,6 @@
 extends CharacterBody2D
 
+@onready var hitbox: Area2D = $Hitbox
 @onready var sprite_2d: AnimatedSprite2D = $Sprite2D
 @onready var running_grass: AudioStreamPlayer = $RunningGrass
 @onready var sneaking_grass: AudioStreamPlayer = $SneakingGrass
@@ -63,5 +64,6 @@ func set_in_brush(value: bool) -> void:
 	is_in_brush = value
 	sprite_2d.modulate.a = 0.6 if is_in_brush else 1.0
 
-func type() -> String:
-	return "player"
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("toddler"):
+		get_tree().call_deferred("reload_current_scene")

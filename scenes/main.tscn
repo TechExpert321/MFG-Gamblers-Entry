@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cigh0edctb265"]
 
 [ext_resource type="PackedScene" uid="uid://dmnp8skljnj71" path="res://scenes/player.tscn" id="1_0wfyh"]
+[ext_resource type="Shader" uid="uid://dk80gn7o17vkp" path="res://scripts/shaders/sway.gdshader" id="1_choun"]
 [ext_resource type="Texture2D" uid="uid://b2c6c7mwrk0xx" path="res://images/Tiles/grass_and_dirt.png" id="1_sugp2"]
 [ext_resource type="Texture2D" uid="uid://cyyv5r3qio1b3" path="res://images/Tiles/raised_platforms.png" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://ir7asd4b0vsa" path="res://scenes/toddler.tscn" id="2_sugp2"]
@@ -9,6 +10,27 @@
 [ext_resource type="PackedScene" uid="uid://2ysq1w0hxhj5" path="res://scenes/egg.tscn" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://b63o1jfi2pdjs" path="res://images/foliage/tree.png" id="7_85g3d"]
 [ext_resource type="PackedScene" uid="uid://cali4itx4hvei" path="res://scenes/hiding_bush.tscn" id="8_tipki"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ya4ey"]
+shader = ExtResource("1_choun")
+shader_parameter/speed = 1.0
+shader_parameter/minStrength = 0.05
+shader_parameter/maxStrength = 0.01
+shader_parameter/strengthScale = 100.0
+shader_parameter/interval = 3.5
+shader_parameter/detail = 1.0
+shader_parameter/distortion = 0.0
+shader_parameter/heightOffset = 0.0
+shader_parameter/offset = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_choun"]
+texture = ExtResource("7_85g3d")
+texture_region_size = Vector2i(42, 72)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_87ih8"]
+tile_size = Vector2i(42, 72)
+sources/1 = SubResource("TileSetAtlasSource_choun")
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_ommr8"]
 vertices = PackedVector2Array(-81, -111.53906, 61.578125, -113, 99.75, -113, -1225.0625, 970.0469, -108.25, -97, 33, -122.46875, -143, -191, -144.28906, -169.97656, -162.38281, -159, -175, -159, -209, -175.53906, -209, -223, 127, -127.53906, 127, -175, 1149.0234, -1025.9688, 1152.9688, 978.9375, -1233.9297, -1022.02344, 114.03125, -175, 81, -190.4375, -146.42188, -97, -143, -169.25, -175, -106.46875, -81, -191, 33, -175, 81, -182.04688, 70.88281, -181.9375, 63.710938, -185.97656, 45.617188, -175, -97, -193.38281, -112.28906, -201.97656, -255, -238.4375, -255, -230.04688, -265.10938, -229.9375, -272.28906, -233.97656, -93.96875, -191, -97, -192.40625, -236.25, -161, -274.42188, -161, -303, -170.46875, -303, -223, -290.3828, -223, -130.38281, -191, -221.96875, -223)
@@ -166,19 +188,19 @@ sources/0 = SubResource("TileSetAtlasSource_jyhfs")
 sources/1 = SubResource("TileSetAtlasSource_o6xl0")
 sources/2 = SubResource("TileSetAtlasSource_85g3d")
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_choun"]
-texture = ExtResource("7_85g3d")
-texture_region_size = Vector2i(42, 72)
-0:0/0 = 0
-
-[sub_resource type="TileSet" id="TileSet_87ih8"]
-tile_size = Vector2i(42, 72)
-sources/1 = SubResource("TileSetAtlasSource_choun")
-
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ommr8"]
 
 [node name="main" type="Node2D" unique_id=549367500]
 y_sort_enabled = true
+
+[node name="trees" type="TileMapLayer" parent="." unique_id=1875178658]
+z_index = 1
+y_sort_enabled = true
+texture_filter = 1
+material = SubResource("ShaderMaterial_ya4ey")
+tile_map_data = PackedByteArray("AAABAPj/AQAAAAAAAAACAAEAAQAAAAAAAAAFAAAAAQAAAAAAAAD//wIAAQAAAAAAAAAFAP7/AQAAAAAAAAD+////AQAAAAAAAAAEAPz/AQAAAAAAAAD6/wIAAQAAAAAAAAD4//7/AQAAAAAAAAD1//z/AQAAAAAAAAD7//v/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_87ih8")
+y_sort_origin = 18
 
 [node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=2008439397]
 y_sort_enabled = true
@@ -220,12 +242,6 @@ tile_map_data = PackedByteArray("AAD/////AAACAAIAAAD//wAAAAABAAEAAAD+/wAAAAABAAE
 tile_set = SubResource("TileSet_ommr8")
 navigation_enabled = false
 metadata/_edit_lock_ = true
-
-[node name="trees" type="TileMapLayer" parent="." unique_id=1875178658]
-y_sort_enabled = true
-texture_filter = 1
-tile_map_data = PackedByteArray("AAD9////AQAAAAAAAAADAAEAAQAAAAAAAAD2//7/AQAAAAAAAAAFAP7/AQAAAAAAAAAOAAAAAQAAAAAAAAD2/wQAAQAAAAAAAADv/wAAAQAAAAAAAAD2//r/AQAAAAAAAAABAPj/AQAAAAAAAAA=")
-tile_set = SubResource("TileSet_87ih8")
 
 [node name="Toddlers" type="Node" parent="." unique_id=359919840]
 
