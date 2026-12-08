@@ -21,6 +21,7 @@ shader_parameter/max_or_add = false
 radius = 8.0
 
 [node name="Egg" type="Area2D" unique_id=1134672259 groups=["egg"]]
+collision_mask = 7
 script = ExtResource("1_qlus4")
 
 [node name="Shadow2" type="Sprite2D" parent="." unique_id=1500198120]
