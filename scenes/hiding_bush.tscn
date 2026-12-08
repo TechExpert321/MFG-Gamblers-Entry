@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cali4itx4hvei"]
+
+[ext_resource type="Texture2D" uid="uid://ddukeg7glwsio" path="res://images/foliage/bush.png" id="1_8t0mp"]
+[ext_resource type="Script" uid="uid://ch8tto5d1m2uj" path="res://scripts/gdscript/hiding_bush.gd" id="1_twdfq"]
+[ext_resource type="Shader" uid="uid://dk80gn7o17vkp" path="res://scripts/shaders/sway.gdshader" id="2_d3mi5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_infey"]
+shader = ExtResource("2_d3mi5")
+shader_parameter/speed = 1.0
+shader_parameter/minStrength = 0.05
+shader_parameter/maxStrength = 0.01
+shader_parameter/strengthScale = 100.0
+shader_parameter/interval = 3.5
+shader_parameter/detail = 1.0
+shader_parameter/distortion = 0.0
+shader_parameter/heightOffset = 0.0
+shader_parameter/offset = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ommr8"]
+size = Vector2(30, 1)
+
+[node name="HidingBush" type="Area2D" unique_id=1498764757]
+y_sort_enabled = true
+script = ExtResource("1_twdfq")
+
+[node name="Bush" type="Sprite2D" parent="." unique_id=1483868629]
+texture_filter = 1
+material = SubResource("ShaderMaterial_infey")
+position = Vector2(0, -15)
+texture = ExtResource("1_8t0mp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=376160214]
+position = Vector2(0, -16.5)
+shape = SubResource("RectangleShape2D_ommr8")

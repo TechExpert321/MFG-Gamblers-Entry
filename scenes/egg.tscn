@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://80u5ylrki81h" path="res://scripts/gdscript/egg.gd" id="1_qlus4"]
 [ext_resource type="Texture2D" uid="uid://cjqmym1i2sug3" path="res://images/shadows/shadow.png" id="2_34461"]
 [ext_resource type="Texture2D" uid="uid://dnpa4d85tfyed" path="res://images/Eggs/egg1.png" id="2_qlus4"]
-[ext_resource type="Shader" uid="uid://jdjyutkvf7ep" path="res://shaders/outline.gdshader" id="3_ifgqj"]
+[ext_resource type="Shader" uid="uid://jdjyutkvf7ep" path="res://scripts/shaders/outline.gdshader" id="3_ifgqj"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vh25c"]
 shader = ExtResource("3_ifgqj")
