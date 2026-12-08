@@ -5,7 +5,15 @@ extends Area2D
 const Eggs_Texture : Array = [
 	preload("uid://dnpa4d85tfyed"),
 	preload("uid://buvboxnxaet88"),
-	preload("uid://skfgqapgw0p2")
+	preload("uid://skfgqapgw0p2"),
+	preload("res://images/Eggs/egg4.png"),
+	preload("res://images/Eggs/egg6.png"),
+	preload("res://images/Eggs/egg7.png"),
+	preload("res://images/Eggs/egg8.png"),
+	preload("res://images/Eggs/egg9.png"),
+	preload("res://images/Eggs/egg10.png"),
+	preload("res://images/Eggs/egg11.png"),
+	preload("res://images/Eggs/egg12.png")
 ]
 
 var time_passed: float = 0.0

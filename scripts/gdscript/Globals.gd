@@ -46,8 +46,6 @@ func _emit_progress() -> void:
 	
 	print("%s / %s" % [get_resolved_eggs(), total_eggs])
 	
-	_sugar_up_all_toddlers()
-
 
 func _calculate_stars() -> int:
 	if accquired_eggs >= total_eggs:

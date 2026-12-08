@@ -4,6 +4,11 @@ extends CharacterBody2D
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
 
+@export_category("Behavior")
+@export var is_stationary := false
+@export var guard_sweep_deg := 60.0
+@export var guard_look_interval := 2.0
+
 @export_category("Speed & Acceleartion")
 @export var walk_speed := 50
 @export var run_speed := 100
@@ -42,7 +47,12 @@ var spotted_target: Node2D = null
 var nav_ready := false
 var waiting_to_roam := false
 var is_investigating := false
-var sugar_stacks := 0
+var returning_home := false
+var sugar_stacks := 0.0
+
+var home_position := Vector2.ZERO
+var home_rotation := 0.0
+var guard_look_dir := 1.0
 
 var heard_pos := Vector2.ZERO
 var heard_angle := 0.0
@@ -57,6 +67,9 @@ var target_rot = 0
 
 
 func _ready() -> void:
+	home_position = global_position
+	home_rotation = rotation
+
 	# Wait for navigation map to initialize
 	var map := navigation_agent.get_navigation_map()
 	while NavigationServer2D.map_get_iteration_id(map) == 0:
@@ -66,7 +79,12 @@ func _ready() -> void:
 		await get_tree().physics_frame
 
 	nav_ready = true
-	set_movement_target(roam())
+	if is_stationary:
+		waiting_to_roam = true
+		roam_wait_timer = guard_look_interval
+		idle_look_angle = home_rotation + deg_to_rad(guard_sweep_deg)
+	else:
+		set_movement_target(roam())
 
 
 func _physics_process(delta: float) -> void:
@@ -84,6 +102,7 @@ func _physics_process(delta: float) -> void:
 		if sound_look_timer == 0.0 and heard_investigate_pending and not can_see_player:
 			heard_investigate_pending = false
 			is_investigating = true
+			returning_home = false
 			waiting_to_roam = false
 			roam_wait_timer = 0.0
 			search_looks_left = 0
@@ -93,6 +112,7 @@ func _physics_process(delta: float) -> void:
 
 	if can_see_player:
 		is_investigating = true
+		returning_home = false
 		heard_investigate_pending = false
 		sound_look_timer = 0.0
 		search_looks_left = 0
@@ -116,10 +136,20 @@ func _physics_process(delta: float) -> void:
 			idle_look_angle = rotation + deg_to_rad(75.0)
 			roam_wait_timer = 1.0
 
+		elif returning_home:
+			returning_home = false
+			waiting_to_roam = true
+			idle_look_angle = home_rotation
+			roam_wait_timer = guard_look_interval
+
 		elif not waiting_to_roam:
 			waiting_to_roam = true
-			roam_wait_timer = randf_range(min_roam_wait, max_roam_wait)
-			idle_look_angle = rotation
+			if is_stationary:
+				roam_wait_timer = guard_look_interval
+				idle_look_angle = home_rotation
+			else:
+				roam_wait_timer = randf_range(min_roam_wait, max_roam_wait)
+				idle_look_angle = rotation
 		else:
 			roam_wait_timer -= delta
 			if roam_wait_timer <= 0.0:
@@ -127,6 +157,16 @@ func _physics_process(delta: float) -> void:
 					search_looks_left -= 1
 					idle_look_angle = rotation - deg_to_rad(150.0)
 					roam_wait_timer = 1.0
+				elif is_stationary:
+					if global_position.distance_to(home_position) > 12.0:
+						waiting_to_roam = false
+						returning_home = true
+						var home_nav := NavigationServer2D.map_get_closest_point(navigation_agent.get_navigation_map(), home_position)
+						set_movement_target(home_nav)
+					else:
+						guard_look_dir *= -1.0
+						idle_look_angle = home_rotation + deg_to_rad(guard_sweep_deg) * guard_look_dir
+						roam_wait_timer = guard_look_interval
 				elif randf() < look_only_chance:
 					idle_look_angle = randf_range(-PI, PI)
 					roam_wait_timer = randf_range(min_roam_wait, max_roam_wait)
@@ -205,8 +245,9 @@ func detect_see() -> bool:
 	var to_player := (player.global_position - global_position)
 	var distance := to_player.length()
 	var can_see_player := false
+	var player_hidden := bool(player.get("is_in_brush"))
 
-	if distance <= vision_range:
+	if not player_hidden and distance <= vision_range:
 		var dir_to_player := (to_player / distance) if distance > 0 else Vector2.RIGHT
 		var player_in_danger_zone := (distance - player_radius) < danger_zone
 		var player_in_cone := forward.dot(dir_to_player) >= cos_half_cone
@@ -218,26 +259,27 @@ func detect_see() -> bool:
 	queue_redraw()
 
 	#find nearest visible egg
-	var eggs := get_tree().get_nodes_in_group("egg")
 	var nearest_egg: Node2D = null
-	var nearest_egg_dist := INF
+	if is_investigating or can_see_player:
+		var eggs := get_tree().get_nodes_in_group("egg")
+		var nearest_egg_dist := INF
 
-	for egg in eggs:
-		if not is_instance_valid(egg) or not egg is Node2D:
-			continue
-		var to_egg = egg.global_position - global_position
-		var egg_dist = to_egg.length()
+		for egg in eggs:
+			if not is_instance_valid(egg) or not egg is Node2D:
+				continue
+			var to_egg = egg.global_position - global_position
+			var egg_dist = to_egg.length()
 
-		if egg_dist <= vision_range and egg_dist < nearest_egg_dist:
-			var dir_to_egg = (to_egg / egg_dist) if egg_dist > 0 else Vector2.RIGHT
-			var egg_in_cone := forward.dot(dir_to_egg) >= cos_half_cone
+			if egg_dist <= vision_range and egg_dist < nearest_egg_dist:
+				var dir_to_egg = (to_egg / egg_dist) if egg_dist > 0 else Vector2.RIGHT
+				var egg_in_cone := forward.dot(dir_to_egg) >= cos_half_cone
 
-			if egg_in_cone:
-				line_of_sight_ray.target_position = line_of_sight_ray.to_local(egg.global_position)
-				line_of_sight_ray.force_raycast_update()
-				if line_of_sight_ray.is_colliding() and line_of_sight_ray.get_collider() == egg:
-					nearest_egg_dist = egg_dist
-					nearest_egg = egg
+				if egg_in_cone:
+					line_of_sight_ray.target_position = line_of_sight_ray.to_local(egg.global_position)
+					line_of_sight_ray.force_raycast_update()
+					if line_of_sight_ray.is_colliding() and line_of_sight_ray.get_collider() == egg:
+						nearest_egg_dist = egg_dist
+						nearest_egg = egg
 
 	#decide result
 	if can_see_player:
@@ -287,8 +329,39 @@ func _draw() -> void:
 	#draw cone vision
 	if has_cone:
 		var steps := 36
-		var inner_r := vision_range * fade_start
+		var space_state := get_world_2d().direct_space_state
 		var cone_outline := PackedVector2Array()
+		var ray_dists := PackedFloat32Array()
+		ray_dists.resize(steps + 1)
+
+		var exclude_rids: Array[RID] = [get_rid()]
+		if player != null:
+			if player is CollisionObject2D:
+				exclude_rids.append(player.get_rid())
+			for child in player.get_children():
+				if child is CollisionObject2D:
+					exclude_rids.append(child.get_rid())
+
+		#cast rays across the cone to clip
+		for i in range(steps + 1):
+			var t := float(i) / steps
+			var local_angle := lerpf(-half_angle, half_angle, t)
+			var local_dir := Vector2.RIGHT.rotated(local_angle)
+			var world_dir := Vector2.RIGHT.rotated(rotation + local_angle)
+			var world_end := global_position + world_dir * vision_range
+
+			var dist := vision_range
+			if space_state != null:
+				var query := PhysicsRayQueryParameters2D.create(global_position, world_end)
+				query.collide_with_bodies = true
+				query.collide_with_areas = false
+				query.exclude = exclude_rids
+				var result := space_state.intersect_ray(query)
+				if not result.is_empty():
+					dist = global_position.distance_to(result.position)
+
+			ray_dists[i] = dist
+			cone_outline.append(local_dir * dist)
 
 		for i in range(steps):
 			var t1 := float(i) / steps
@@ -299,48 +372,39 @@ func _draw() -> void:
 			var dir1 := Vector2.RIGHT.rotated(a1)
 			var dir2 := Vector2.RIGHT.rotated(a2)
 
+			var r1 := ray_dists[i]
+			var r2 := ray_dists[i + 1]
+			var inner1 := r1 * fade_start
+			var inner2 := r2 * fade_start
+
 			draw_primitive(
-				PackedVector2Array([
-					Vector2.ZERO,
-					dir1 * inner_r,
-					dir2 * inner_r,
-					Vector2.ZERO
-				]),
+				PackedVector2Array([Vector2.ZERO, dir1 * inner1, dir2 * inner2, Vector2.ZERO]),
 				PackedColorArray([cone_inner, cone_inner, cone_inner, cone_inner]),
 				PackedVector2Array()
 			)
 
 			draw_primitive(
-				PackedVector2Array([
-					dir1 * inner_r,
-					dir1 * vision_range,
-					dir2 * vision_range,
-					dir2 * inner_r
-				]),
+				PackedVector2Array([dir1 * inner1, dir1 * r1, dir2 * r2, dir2 * inner2]),
 				PackedColorArray([cone_inner, cone_outer, cone_outer, cone_inner]),
 				PackedVector2Array()
 			)
 
-			cone_outline.append(dir1 * vision_range)
-
-		cone_outline.append(Vector2.RIGHT.rotated(half_angle) * vision_range)
-
-		var left_edge := PackedVector2Array([Vector2.ZERO, Vector2.RIGHT.rotated(-half_angle) * vision_range])
-		var right_edge := PackedVector2Array([Vector2.ZERO, Vector2.RIGHT.rotated(half_angle) * vision_range])
-		draw_polyline(left_edge, edge_color, 1.5, true)
-		draw_polyline(right_edge, edge_color, 1.5, true)
+		var left_dir := Vector2.RIGHT.rotated(-half_angle)
+		var right_dir := Vector2.RIGHT.rotated(half_angle)
+		draw_polyline(PackedVector2Array([Vector2.ZERO, left_dir * ray_dists[0]]), edge_color, 1.5, true)
+		draw_polyline(PackedVector2Array([Vector2.ZERO, right_dir * ray_dists[steps]]), edge_color, 1.5, true)
 		draw_polyline(cone_outline, Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.25), 1.5, true)
 
-
-func sugar_up() -> void:
+func sugar_up(scale: float = 1.0) -> void:
 	if sugar_stacks >= max_sugar_stacks:
 		return
 
-	sugar_stacks += 1
-	walk_speed += sugar_speed_bonus
-	run_speed += sugar_speed_bonus * 1.5
-	turn_speed += sugar_turn_bonus
-	vision_range += sugar_vision_bonus
-	hearing_radius += sugar_hearing_bonus
+	var added := minf(scale, float(max_sugar_stacks) - sugar_stacks)
+	sugar_stacks += added
+	walk_speed + sugar_speed_bonus * added
+	run_speed += sugar_speed_bonus * 1.5 * added
+	turn_speed += sugar_turn_bonus * added
+	vision_range += sugar_vision_bonus * added
+	hearing_radius += sugar_hearing_bonus * added
 
 	modulate = Color(1.0, max(0.45, 1.0 - sugar_stacks * 0.1), max(0.45, 1.0 - sugar_stacks * 0.1), 1.0)

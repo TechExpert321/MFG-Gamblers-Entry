@@ -8,6 +8,8 @@ radius = 76.105194
 
 [node name="Toddler" type="CharacterBody2D" unique_id=1590420033 groups=["toddler"]]
 y_sort_enabled = true
+collision_layer = 2
+collision_mask = 2
 motion_mode = 1
 wall_min_slide_angle = 0.0
 script = ExtResource("1_603wq")

@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 @onready var sprite_2d: AnimatedSprite2D = $Sprite2D
+@onready var running_grass: AudioStreamPlayer = $RunningGrass
+@onready var sneaking_grass: AudioStreamPlayer = $SneakingGrass
 
 @export var speed := 110.0
 @export var crouch_speed := 50.0
@@ -32,11 +34,22 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.move_toward(dir.normalized() * current_speed, acceleration * delta)
 		if is_crouching:
 			sprite_2d.play("sneak")
+			
+			if not sneaking_grass.playing:
+				running_grass.stop()
+				sneaking_grass.play()
 		else:
 			sprite_2d.play("run")
+			
+			if not running_grass.playing:
+				sneaking_grass.stop()
+				running_grass.play()
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, deacceleration * delta)
 		sprite_2d.play("idle")
+		
+		sneaking_grass.stop()
+		running_grass.stop()
 
 
 	move_and_slide()
