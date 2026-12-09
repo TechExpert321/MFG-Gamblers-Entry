@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bmparisjtrukl"]
+
+[ext_resource type="Shader" uid="uid://dk80gn7o17vkp" path="res://scripts/shaders/sway.gdshader" id="1_vplca"]
+[ext_resource type="Texture2D" uid="uid://b63o1jfi2pdjs" path="res://images/foliage/tree.png" id="2_viusy"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qd6xs"]
+shader = ExtResource("1_vplca")
+shader_parameter/speed = 1.0
+shader_parameter/minStrength = 0.05
+shader_parameter/maxStrength = 0.01
+shader_parameter/strengthScale = 100.0
+shader_parameter/interval = 3.5
+shader_parameter/detail = 1.0
+shader_parameter/distortion = 0.0
+shader_parameter/heightOffset = 0.0
+shader_parameter/offset = 0.0
+
+[node name="Sprite2D" type="Sprite2D" unique_id=1474523985]
+y_sort_enabled = true
+texture_filter = 1
+material = SubResource("ShaderMaterial_qd6xs")
+position = Vector2(0, -32)
+texture = ExtResource("2_viusy")

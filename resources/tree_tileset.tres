@@ -1,0 +1,12 @@
+[gd_resource type="TileSet" format=3 uid="uid://dcseg4xr3rip1"]
+
+[ext_resource type="PackedScene" uid="uid://bmparisjtrukl" path="res://scenes/tree.tscn" id="1_am7sb"]
+[ext_resource type="PackedScene" uid="uid://cali4itx4hvei" path="res://scenes/hiding_bush.tscn" id="2_073ps"]
+
+[sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_073ps"]
+scenes/1/scene = ExtResource("1_am7sb")
+scenes/2/scene = ExtResource("2_073ps")
+
+[resource]
+tile_size = Vector2i(42, 72)
+sources/0 = SubResource("TileSetScenesCollectionSource_073ps")
