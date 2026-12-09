@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="MFG Gamblers Entry"
-run/main_scene="uid://cigh0edctb265"
+run/main_scene="uid://b4u3rvex1g44i"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://images/icon.svg"
 

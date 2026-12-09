@@ -4,9 +4,8 @@
 [ext_resource type="TileSet" uid="uid://dcseg4xr3rip1" path="res://resources/tree_tileset.tres" id="2_6s1ea"]
 [ext_resource type="TileSet" uid="uid://bx6pc8neslsjp" path="res://resources/cliff_tileset.tres" id="3_w40hx"]
 [ext_resource type="PackedScene" uid="uid://dmnp8skljnj71" path="res://scenes/player.tscn" id="4_vj1s7"]
-[ext_resource type="PackedScene" uid="uid://cali4itx4hvei" path="res://scenes/hiding_bush.tscn" id="5_471vg"]
 [ext_resource type="TileSet" uid="uid://gbe15tbrnsol" path="res://resources/grass_tileset.tres" id="6_vlwwk"]
-[ext_resource type="PackedScene" uid="uid://ir7asd4b0vsa" path="res://scenes/toddler.tscn" id="9_lhmm1"]
+[ext_resource type="FontFile" uid="uid://covgg8yq0ove6" path="res://resources/BULKYPIX.TTF" id="7_31kg2"]
 [ext_resource type="PackedScene" uid="uid://2ysq1w0hxhj5" path="res://scenes/egg.tscn" id="10_6lba3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ya4ey"]
@@ -29,6 +28,9 @@ agent_radius = 15.0
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ommr8"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_sf3j8"]
+font = ExtResource("7_31kg2")
+
 [node name="main" type="Node2D" unique_id=549367500]
 y_sort_enabled = true
 
@@ -37,7 +39,6 @@ z_index = 1
 y_sort_enabled = true
 texture_filter = 1
 material = SubResource("ShaderMaterial_ya4ey")
-tile_map_data = PackedByteArray("AAD3//3/AAAAAAAAAgD4//3/AAAAAAAAAgD5//3/AAAAAAAAAgD6//3/AAAAAAAAAgA=")
 tile_set = ExtResource("2_6s1ea")
 y_sort_origin = 18
 
@@ -53,7 +54,7 @@ tile_map_data = PackedByteArray("AADz////AAADAAIAAADz//7/AAADAAEAAADz//3/AAADAAE
 tile_set = ExtResource("3_w40hx")
 
 [node name="Player" parent="." unique_id=614712099 instance=ExtResource("4_vj1s7")]
-position = Vector2(-21, 16)
+position = Vector2(-344, -128)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=722451591]
 zoom = Vector2(3, 3)
@@ -66,14 +67,6 @@ limit_smoothed = true
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
-[node name="HidingBush" parent="." unique_id=1498764757 instance=ExtResource("5_471vg")]
-z_index = 1
-position = Vector2(14, -78)
-
-[node name="HidingBush2" parent="." unique_id=1930824836 instance=ExtResource("5_471vg")]
-z_index = 1
-position = Vector2(70, -65)
-
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1879196785]
 modulate = Color(0.8500505, 0.85005057, 0.8500505, 1)
 texture_filter = 1
@@ -83,29 +76,6 @@ navigation_enabled = false
 metadata/_edit_lock_ = true
 
 [node name="Toddlers" type="Node" parent="." unique_id=359919840]
-
-[node name="Toddler" parent="Toddlers" unique_id=1590420033 instance=ExtResource("9_lhmm1")]
-position = Vector2(-168, -141)
-vision_angle_deg = 100.0
-min_roam_wait = 2.0
-max_roam_wait = 6.0
-sugar_speed_bonus = 10.0
-
-[node name="Toddler2" parent="Toddlers" unique_id=1065281792 instance=ExtResource("9_lhmm1")]
-position = Vector2(-170, 8)
-is_stationary = true
-guard_look_interval = 3.0
-vision_angle_deg = 100.0
-min_roam_wait = 2.0
-max_roam_wait = 6.0
-sugar_speed_bonus = 10.0
-
-[node name="Toddler3" parent="Toddlers" unique_id=398629925 instance=ExtResource("9_lhmm1")]
-position = Vector2(48, 286)
-vision_angle_deg = 100.0
-min_roam_wait = 2.0
-max_roam_wait = 6.0
-sugar_speed_bonus = 2.0
 
 [node name="Borders" type="Node" parent="." unique_id=212274016]
 
@@ -174,3 +144,14 @@ position = Vector2(407, -147)
 
 [node name="Egg6" parent="Eggs" unique_id=1070589791 instance=ExtResource("10_6lba3")]
 position = Vector2(256, -317)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=449458550]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=362121420]
+offset_left = -344.0
+offset_top = -184.0
+offset_right = 83.0
+offset_bottom = -147.0
+text = "Welcome to [GAME NAME]!
+Move with WASD or the arrow keys."
+label_settings = SubResource("LabelSettings_sf3j8")
