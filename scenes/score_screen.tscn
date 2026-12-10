@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://g01cpct3dla6"]
+
+[ext_resource type="Texture2D" uid="uid://cqx7fa8nw3qs4" path="res://images/UI Art/cracked_egg.png" id="1_tdta6"]
+[ext_resource type="Texture2D" uid="uid://c5ebv35k6rhet" path="res://images/UI Art/golden_egg-Sheet.png" id="2_j7j2c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bopw0"]
+atlas = ExtResource("1_tdta6")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1i8on"]
+atlas = ExtResource("2_j7j2c")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8i8v"]
+atlas = ExtResource("2_j7j2c")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ddmsq"]
+atlas = ExtResource("2_j7j2c")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cyl0f"]
+atlas = ExtResource("2_j7j2c")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1hgai"]
+atlas = ExtResource("2_j7j2c")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_817ov"]
+atlas = ExtResource("2_j7j2c")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_87ih8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bopw0")
+}],
+"loop": 1,
+"name": &"cracked_egg",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1i8on")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8i8v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ddmsq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cyl0f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1hgai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_817ov")
+}],
+"loop": 1,
+"name": &"gold_egg",
+"speed": 12.0
+}]
+
+[node name="score_screen" type="CanvasLayer" unique_id=2064833092]
+
+[node name="score_eggs" type="Node" parent="." unique_id=819267391]
+
+[node name="score_egg" type="AnimatedSprite2D" parent="score_eggs" unique_id=2042965779]
+texture_filter = 1
+position = Vector2(426, 119)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_87ih8")
+animation = &"gold_egg"
+frame_progress = 0.88631076
+
+[node name="score_egg2" type="AnimatedSprite2D" parent="score_eggs" unique_id=1066151794]
+texture_filter = 1
+position = Vector2(577, 187)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_87ih8")
+animation = &"gold_egg"
+frame_progress = 0.88631076
+
+[node name="score_egg3" type="AnimatedSprite2D" parent="score_eggs" unique_id=289262086]
+texture_filter = 1
+position = Vector2(729, 119)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_87ih8")
+animation = &"gold_egg"
+
+[node name="win_label" type="Label" parent="." unique_id=1063641611]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -27.5
+offset_right = 125.0
+offset_bottom = 27.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "WON/FAILED"
+horizontal_alignment = 1
+
+[node name="score_label" type="Label" parent="." unique_id=1900900933]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = 229.0
+offset_right = 125.0
+offset_bottom = 284.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "[score here]"
+horizontal_alignment = 1
+
+[node name="breakdown_vbox" type="VBoxContainer" parent="." unique_id=831591392]
+offset_left = 469.0
+offset_top = 363.0
+offset_right = 685.0
+offset_bottom = 554.0
+
+[node name="eggs_got" type="Label" parent="breakdown_vbox" unique_id=587909762]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Eggs obtained:"
+horizontal_alignment = 1
