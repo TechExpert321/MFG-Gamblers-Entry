@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://cvcy144iehtnd"]
+
+[ext_resource type="FontFile" uid="uid://dpw1gl5tatp7j" path="res://images/fonts/PixelifySans-VariableFont_wght.ttf" id="1_523ei"]
+
+[resource]
+default_font = ExtResource("1_523ei")

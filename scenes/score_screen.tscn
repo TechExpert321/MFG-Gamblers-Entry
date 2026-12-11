@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cqx7fa8nw3qs4" path="res://images/UI Art/cracked_egg.png" id="1_tdta6"]
 [ext_resource type="Texture2D" uid="uid://c5ebv35k6rhet" path="res://images/UI Art/golden_egg-Sheet.png" id="2_j7j2c"]
+[ext_resource type="Theme" uid="uid://cvcy144iehtnd" path="res://label_theme.tres" id="3_j7j2c"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bopw0"]
 atlas = ExtResource("1_tdta6")
@@ -104,6 +105,7 @@ offset_right = 125.0
 offset_bottom = 27.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_j7j2c")
 theme_override_font_sizes/font_size = 40
 text = "WON/FAILED"
 horizontal_alignment = 1
@@ -120,6 +122,7 @@ offset_right = 125.0
 offset_bottom = 284.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_j7j2c")
 theme_override_font_sizes/font_size = 30
 text = "[score here]"
 horizontal_alignment = 1
@@ -132,6 +135,7 @@ offset_bottom = 554.0
 
 [node name="eggs_got" type="Label" parent="breakdown_vbox" unique_id=587909762]
 layout_mode = 2
+theme = ExtResource("3_j7j2c")
 theme_override_font_sizes/font_size = 25
 text = "Eggs obtained:"
 horizontal_alignment = 1

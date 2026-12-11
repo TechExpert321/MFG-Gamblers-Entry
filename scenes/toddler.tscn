@@ -1,10 +1,86 @@
 [gd_scene format=3 uid="uid://ir7asd4b0vsa"]
 
 [ext_resource type="Script" uid="uid://cd7mbeb17ut4a" path="res://scripts/gdscript/todddler.gd" id="1_603wq"]
-[ext_resource type="Texture2D" uid="uid://n7w24x37bhtd" path="res://images/icon.svg" id="2_4shjy"]
+[ext_resource type="Texture2D" uid="uid://cteqn01bs05lm" path="res://images/toddlers/toddler_scan_left.png" id="2_0465s"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_0465s"]
-radius = 76.105194
+[sub_resource type="AtlasTexture" id="AtlasTexture_ryr05"]
+atlas = ExtResource("2_0465s")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0465s"]
+atlas = ExtResource("2_0465s")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uk4lp"]
+atlas = ExtResource("2_0465s")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akaib"]
+atlas = ExtResource("2_0465s")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pvka"]
+atlas = ExtResource("2_0465s")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_at4nc"]
+atlas = ExtResource("2_0465s")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fx1ym"]
+atlas = ExtResource("2_0465s")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1et3n"]
+atlas = ExtResource("2_0465s")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_twgur"]
+atlas = ExtResource("2_0465s")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_87ih8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ryr05")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0465s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uk4lp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_akaib")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8pvka")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_at4nc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fx1ym")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1et3n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_twgur")
+}],
+"loop": 0,
+"name": &"scan_left_right",
+"speed": 7.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uk4lp"]
+size = Vector2(56, 232)
 
 [node name="Toddler" type="CharacterBody2D" unique_id=1590420033 groups=["toddler"]]
 y_sort_enabled = true
@@ -25,15 +101,16 @@ sugar_vision_bonus = 3.0
 sugar_hearing_bonus = 10.0
 max_sugar_stacks = 11
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1612001106]
-modulate = Color(1, 0, 0, 1)
-scale = Vector2(0.3, 0.3)
-texture = ExtResource("2_4shjy")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=882182467]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_87ih8")
+animation = &"idle"
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=328150368]
-position = Vector2(0, 2.9802322e-08)
+position = Vector2(2, 3)
 scale = Vector2(0.25, 0.25)
-shape = SubResource("CircleShape2D_0465s")
+shape = SubResource("RectangleShape2D_uk4lp")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=688887399]
 path_desired_distance = 14.0

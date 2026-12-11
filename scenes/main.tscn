@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b2c6c7mwrk0xx" path="res://images/Tiles/grass_and_dirt.png" id="1_sugp2"]
 [ext_resource type="Texture2D" uid="uid://cyyv5r3qio1b3" path="res://images/Tiles/raised_platforms.png" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://ir7asd4b0vsa" path="res://scenes/toddler.tscn" id="2_sugp2"]
+[ext_resource type="Texture2D" uid="uid://de7ipgad1xmiq" path="res://images/foliage/tree2.png" id="2_ya4ey"]
 [ext_resource type="Texture2D" uid="uid://driwoam7lrv44" path="res://images/Tiles/grass.png" id="3_tefeu"]
 [ext_resource type="Texture2D" uid="uid://cqa6s5xmiys1t" path="res://images/Tiles/dirt_variations.png" id="4_tipki"]
 [ext_resource type="PackedScene" uid="uid://2ysq1w0hxhj5" path="res://scenes/egg.tscn" id="5_tbgi4"]
@@ -20,8 +21,13 @@ shader_parameter/strengthScale = 100.0
 shader_parameter/interval = 3.5
 shader_parameter/detail = 1.0
 shader_parameter/distortion = 0.0
-shader_parameter/heightOffset = 0.0
+shader_parameter/heightOffset = 0.790000037525
 shader_parameter/offset = 0.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_eb6dy"]
+texture = ExtResource("2_ya4ey")
+texture_region_size = Vector2i(42, 72)
+0:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_choun"]
 texture = ExtResource("7_85g3d")
@@ -31,6 +37,7 @@ texture_region_size = Vector2i(42, 72)
 [sub_resource type="TileSet" id="TileSet_87ih8"]
 tile_size = Vector2i(42, 72)
 sources/1 = SubResource("TileSetAtlasSource_choun")
+sources/0 = SubResource("TileSetAtlasSource_eb6dy")
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_ommr8"]
 vertices = PackedVector2Array(-81, -111.53906, 61.578125, -113, 99.75, -113, -1225.0625, 970.0469, -108.25, -97, 33, -122.46875, -143, -191, -144.28906, -169.97656, -162.38281, -159, -175, -159, -209, -175.53906, -209, -223, 127, -127.53906, 127, -175, 1149.0234, -1025.9688, 1152.9688, 978.9375, -1233.9297, -1022.02344, 114.03125, -175, 81, -190.4375, -146.42188, -97, -143, -169.25, -175, -106.46875, -81, -191, 33, -175, 81, -182.04688, 70.88281, -181.9375, 63.710938, -185.97656, 45.617188, -175, -97, -193.38281, -112.28906, -201.97656, -255, -238.4375, -255, -230.04688, -265.10938, -229.9375, -272.28906, -233.97656, -93.96875, -191, -97, -192.40625, -236.25, -161, -274.42188, -161, -303, -170.46875, -303, -223, -290.3828, -223, -130.38281, -191, -221.96875, -223)
@@ -198,7 +205,7 @@ z_index = 1
 y_sort_enabled = true
 texture_filter = 1
 material = SubResource("ShaderMaterial_ya4ey")
-tile_map_data = PackedByteArray("AAABAPj/AQAAAAAAAAACAAEAAQAAAAAAAAAFAAAAAQAAAAAAAAD//wIAAQAAAAAAAAAFAP7/AQAAAAAAAAD+////AQAAAAAAAAAEAPz/AQAAAAAAAAD6/wIAAQAAAAAAAAD4//7/AQAAAAAAAAD1//z/AQAAAAAAAAD7//v/AQAAAAAAAAD0//7/AQAAAAAAAADz/wEAAQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAABAPj/AQAAAAAAAAACAAEAAQAAAAAAAAAFAAAAAQAAAAAAAAD//wIAAQAAAAAAAAAFAP7/AQAAAAAAAAD+////AQAAAAAAAAAEAPz/AQAAAAAAAAD6/wIAAQAAAAAAAAD4//7/AQAAAAAAAAD1//z/AQAAAAAAAAD7//v/AQAAAAAAAAD0//7/AQAAAAAAAAAAAPz/AAAAAAAAAAD2/wMAAAAAAAAAAADu//v/AAAAAAAAAAD3//n/AAAAAAAAAADy//7/AAAAAAAAAAD3//7/AAAAAAAAAAD1/wAAAAAAAAAAAAAJAPv/AAAAAAAAAAALAAAAAAAAAAAAAAAKAAEAAAAAAAAAAAAEAP//AAAAAAAAAAAEAAMAAAAAAAAAAAD8//j/AAAAAAAAAAD9//n/AAAAAAAAAAD///n/AAAAAAAAAAD0////AQAAAAAAAADy////AQAAAAAAAADz/wAAAQAAAAAAAADt//3/AQAAAAAAAADu//3/AQAAAAAAAADr//7/AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_87ih8")
 y_sort_origin = 18
 
