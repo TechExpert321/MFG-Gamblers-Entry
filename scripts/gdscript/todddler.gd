@@ -9,6 +9,7 @@ const QUESTION_MARK = preload("res://images/question_mark.png")
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
 @onready var state: Sprite2D = $State
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 @export_category("Behavior")
 @export var is_stationary := false
@@ -58,7 +59,8 @@ var returning_home := false
 var sugar_stacks := 0.0
 
 var home_position := Vector2.ZERO
-var home_rotation := 0.0
+var home_facing_angle := 0.0
+var facing_angle := 0.0
 var guard_look_dir := 1.0
 
 var heard_pos := Vector2.ZERO
@@ -76,7 +78,13 @@ var target_rot = 0
 
 func _ready() -> void:
 	home_position = global_position
-	home_rotation = rotation
+	facing_angle = rotation
+	home_facing_angle = facing_angle
+	rotation = 0.0
+	if animated_sprite != null:
+		animated_sprite.rotation = 0.0
+	if state != null:
+		state.rotation = 0.0
 
 	# Wait for navigation map to initialize
 	var map := navigation_agent.get_navigation_map()
@@ -90,16 +98,21 @@ func _ready() -> void:
 	if is_stationary:
 		waiting_to_roam = true
 		roam_wait_timer = guard_look_interval
-		idle_look_angle = home_rotation + deg_to_rad(guard_sweep_deg)
+		idle_look_angle = home_facing_angle + deg_to_rad(guard_sweep_deg)
 	else:
 		set_movement_target(roam())
-		
-	
 
 
 func _physics_process(delta: float) -> void:
 	if not nav_ready or player == null:
 		return
+
+	# Keep character sprite and status mark steady/upright
+	rotation = 0.0
+	if animated_sprite != null:
+		animated_sprite.rotation = 0.0
+	if state != null:
+		state.rotation = 0.0
 
 	if sound_cooldown_timer > 0.0:
 		sound_cooldown_timer = maxf(0.0, sound_cooldown_timer - delta)
@@ -107,7 +120,7 @@ func _physics_process(delta: float) -> void:
 	var can_see_player := detect_see()
 	var heard_sound := check_hearing()
 	
-	mark_timer = maxf(0.0,mark_timer - delta)
+	mark_timer = maxf(0.0, mark_timer - delta)
 	
 	if mark_timer <= 0.0:
 		state.hide()
@@ -153,31 +166,31 @@ func _physics_process(delta: float) -> void:
 	elif navigation_agent.is_navigation_finished():
 		if is_investigating:
 			is_investigating = false
-			search_looks_left = 2 #look twice left and right before roaming
+			search_looks_left = 2 # look twice left and right before roaming
 			waiting_to_roam = true
-			idle_look_angle = rotation + deg_to_rad(75.0)
+			idle_look_angle = facing_angle + deg_to_rad(75.0)
 			roam_wait_timer = 1.0
 
 		elif returning_home:
 			returning_home = false
 			waiting_to_roam = true
-			idle_look_angle = home_rotation
+			idle_look_angle = home_facing_angle
 			roam_wait_timer = guard_look_interval
 
 		elif not waiting_to_roam:
 			waiting_to_roam = true
 			if is_stationary:
 				roam_wait_timer = guard_look_interval
-				idle_look_angle = home_rotation
+				idle_look_angle = home_facing_angle
 			else:
 				roam_wait_timer = randf_range(min_roam_wait, max_roam_wait)
-				idle_look_angle = rotation
+				idle_look_angle = facing_angle
 		else:
 			roam_wait_timer -= delta
 			if roam_wait_timer <= 0.0:
 				if search_looks_left > 0:
 					search_looks_left -= 1
-					idle_look_angle = rotation - deg_to_rad(150.0)
+					idle_look_angle = facing_angle - deg_to_rad(150.0)
 					roam_wait_timer = 1.0
 				elif is_stationary:
 					if global_position.distance_to(home_position) > 12.0:
@@ -187,7 +200,7 @@ func _physics_process(delta: float) -> void:
 						set_movement_target(home_nav)
 					else:
 						guard_look_dir *= -1.0
-						idle_look_angle = home_rotation + deg_to_rad(guard_sweep_deg) * guard_look_dir
+						idle_look_angle = home_facing_angle + deg_to_rad(guard_sweep_deg) * guard_look_dir
 						roam_wait_timer = guard_look_interval
 				elif randf() < look_only_chance:
 					idle_look_angle = randf_range(-PI, PI)
@@ -198,43 +211,42 @@ func _physics_process(delta: float) -> void:
 
 	var current_speed := run_speed if (can_see_player or is_investigating) else walk_speed
 
-	# Movement and rotation
+	# Movement and facing direction (sprite and marks stay upright)
 	if sound_look_timer > 0.0 and not can_see_player:
-		# Stop and turn toward the heard location for sound_look_duration (1.0s)
 		var stop_decay := 1.0 - exp(-deacceleration * delta)
 		velocity = velocity.move_toward(Vector2.ZERO, current_speed * stop_decay)
 
 		var rot_decay := 1.0 - exp(-turn_speed * delta)
-		rotation = lerp_angle(rotation, heard_angle, rot_decay)
+		facing_angle = lerp_angle(facing_angle, heard_angle, rot_decay)
 	elif not navigation_agent.is_navigation_finished():
 		var next_path_position: Vector2 = navigation_agent.get_next_path_position()
 
 		var target_angle := global_position.direction_to(next_path_position).angle()
 		var rot_decay := 1.0 - exp(-turn_speed * delta)
-		rotation = lerp_angle(rotation, target_angle, rot_decay)
+		facing_angle = lerp_angle(facing_angle, target_angle, rot_decay)
 
-		var angle_diff := absf(angle_difference(rotation, target_angle))
+		var angle_diff := absf(angle_difference(facing_angle, target_angle))
 		var align_factor := clampf(1.0 - (angle_diff / (PI * 0.5)), 0.0, 1.0)
 		var effective_speed := current_speed * align_factor
 
 		var move_decay := 1.0 - exp(-acceleration * delta)
-		velocity = velocity.move_toward(Vector2.RIGHT.rotated(rotation) * effective_speed, current_speed * move_decay)
+		velocity = velocity.move_toward(Vector2.RIGHT.rotated(facing_angle) * effective_speed, current_speed * move_decay)
 	else:
 		var stop_decay := 1.0 - exp(-deacceleration * delta)
 		velocity = velocity.move_toward(Vector2.ZERO, current_speed * stop_decay)
 
 		var rot_decay := 1.0 - exp(-turn_speed * delta)
-		rotation = lerp_angle(rotation, idle_look_angle, rot_decay)
-
+		facing_angle = lerp_angle(facing_angle, idle_look_angle, rot_decay)
+	animated_sprite.flip_h = cos(facing_angle) > 0.0
 	move_and_slide()
 
 
-#sets toddler's target
+# sets toddler's target
 func set_movement_target(movement_target: Vector2):
 	navigation_agent.target_position = movement_target
 
 
-##check if player makes enough noise inside hearing_radius while not crouching
+## check if player makes enough noise inside hearing_radius while not crouching
 func check_hearing() -> bool:
 	if player == null or hearing_radius <= 0.0:
 		return false
@@ -254,16 +266,16 @@ func check_hearing() -> bool:
 	return player_speed > hear_min_speed
 
 
-##figure out if the toddler sees anything
+## figure out if the toddler sees anything
 func detect_see() -> bool:
 	if player == null:
 		return false
 
-	var forward := Vector2.RIGHT.rotated(rotation)
+	var forward := Vector2.RIGHT.rotated(facing_angle)
 	var half_cone_rad := deg_to_rad(vision_angle_deg * 0.5)
 	var cos_half_cone := cos(half_cone_rad)
 
-	#get player distance relative to toddler
+	# get player distance relative to toddler
 	var to_player := (player.global_position - global_position)
 	var distance := to_player.length()
 	var can_see_player := false
@@ -280,7 +292,7 @@ func detect_see() -> bool:
 			can_see_player = line_of_sight_ray.is_colliding() and line_of_sight_ray.get_collider() == player
 	queue_redraw()
 
-	#find nearest visible egg
+	# find nearest visible egg
 	var nearest_egg: Node2D = null
 	if is_investigating or can_see_player:
 		var eggs := get_tree().get_nodes_in_group("egg")
@@ -303,7 +315,7 @@ func detect_see() -> bool:
 						nearest_egg_dist = egg_dist
 						nearest_egg = egg
 
-	#decide result
+	# decide result
 	if can_see_player:
 		spotted_target = player
 		player_spotted = true
@@ -317,7 +329,7 @@ func detect_see() -> bool:
 	return player_spotted
 
 
-#get random position where to roam
+# get random position where to roam
 func roam() -> Vector2:
 	var random_offset := Vector2(randf_range(-max_random_pos, max_random_pos), randf_range(-max_random_pos, max_random_pos))
 	var raw_target := global_position + random_offset
@@ -325,7 +337,7 @@ func roam() -> Vector2:
 	return NavigationServer2D.map_get_closest_point(navigation_agent.get_navigation_map(), raw_target)
 
 
-#visualize the vision
+# visualize the vision
 func _draw() -> void:
 	var half_angle := deg_to_rad(vision_angle_deg * 0.5)
 	var base_rgb := Color(1.0, 0.22, 0.22) if player_spotted else Color(1.0, 0.92, 0.25)
@@ -338,7 +350,7 @@ func _draw() -> void:
 	var has_cone := vision_angle_deg > 0.0 and vision_angle_deg < 360.0 and vision_range > 0.0
 	var fade_start := 0.8
 
-	#draw danger zon
+	# draw danger zone
 	if danger_zone > 0.0:
 		draw_circle(Vector2.ZERO, danger_zone, danger_fill)
 		var ring_pts := PackedVector2Array()
@@ -348,7 +360,7 @@ func _draw() -> void:
 			ring_pts.append(Vector2.RIGHT.rotated(a) * danger_zone)
 		draw_polyline(ring_pts, edge_color, 1.5, true)
 
-	#draw cone vision
+	# draw cone vision
 	if has_cone:
 		var steps := 36
 		var space_state := get_world_2d().direct_space_state
@@ -364,12 +376,12 @@ func _draw() -> void:
 				if child is CollisionObject2D:
 					exclude_rids.append(child.get_rid())
 
-		#cast rays across the cone to clip
+		# cast rays across the cone using facing_angle
 		for i in range(steps + 1):
 			var t := float(i) / steps
 			var local_angle := lerpf(-half_angle, half_angle, t)
-			var local_dir := Vector2.RIGHT.rotated(local_angle)
-			var world_dir := Vector2.RIGHT.rotated(rotation + local_angle)
+			var draw_dir := Vector2.RIGHT.rotated(facing_angle + local_angle)
+			var world_dir := Vector2.RIGHT.rotated(facing_angle + local_angle)
 			var world_end := global_position + world_dir * vision_range
 
 			var dist := vision_range
@@ -383,7 +395,7 @@ func _draw() -> void:
 					dist = global_position.distance_to(result.position)
 
 			ray_dists[i] = dist
-			cone_outline.append(local_dir * dist)
+			cone_outline.append(draw_dir * dist)
 
 		for i in range(steps):
 			var t1 := float(i) / steps
@@ -391,8 +403,8 @@ func _draw() -> void:
 			var a1 := lerpf(-half_angle, half_angle, t1)
 			var a2 := lerpf(-half_angle, half_angle, t2)
 
-			var dir1 := Vector2.RIGHT.rotated(a1)
-			var dir2 := Vector2.RIGHT.rotated(a2)
+			var dir1 := Vector2.RIGHT.rotated(facing_angle + a1)
+			var dir2 := Vector2.RIGHT.rotated(facing_angle + a2)
 
 			var r1 := ray_dists[i]
 			var r2 := ray_dists[i + 1]
@@ -411,11 +423,12 @@ func _draw() -> void:
 				PackedVector2Array()
 			)
 
-		var left_dir := Vector2.RIGHT.rotated(-half_angle)
-		var right_dir := Vector2.RIGHT.rotated(half_angle)
+		var left_dir := Vector2.RIGHT.rotated(facing_angle - half_angle)
+		var right_dir := Vector2.RIGHT.rotated(facing_angle + half_angle)
 		draw_polyline(PackedVector2Array([Vector2.ZERO, left_dir * ray_dists[0]]), edge_color, 1.5, true)
 		draw_polyline(PackedVector2Array([Vector2.ZERO, right_dir * ray_dists[steps]]), edge_color, 1.5, true)
 		draw_polyline(cone_outline, Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.25), 1.5, true)
+
 
 func sugar_up(scal: float = 1.0) -> void:
 	if sugar_stacks >= max_sugar_stacks:
