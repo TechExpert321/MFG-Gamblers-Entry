@@ -69,8 +69,8 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_0465s"]
-radius = 76.105194
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dcg6n"]
+size = Vector2(47, 213)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ryr05"]
 shader = ExtResource("3_uk4lp")
@@ -111,9 +111,9 @@ animation = &"Idle"
 autoplay = "Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=328150368]
-position = Vector2(0, 2.9802322e-08)
+position = Vector2(0.875, -8.625)
 scale = Vector2(0.25, 0.25)
-shape = SubResource("CircleShape2D_0465s")
+shape = SubResource("RectangleShape2D_dcg6n")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=688887399]
 path_desired_distance = 14.0

@@ -141,4 +141,15 @@ layout_mode = 2
 theme = ExtResource("3_j7j2c")
 theme_override_font_sizes/font_size = 25
 text = "Eggs obtained:"
-horizontal_alignment = 1
+
+[node name="caught" type="Label" parent="breakdown_vbox" unique_id=1914052711]
+layout_mode = 2
+theme = ExtResource("3_j7j2c")
+theme_override_font_sizes/font_size = 25
+text = "Caught:"
+
+[node name="time" type="Label" parent="breakdown_vbox" unique_id=303961191]
+layout_mode = 2
+theme = ExtResource("3_j7j2c")
+theme_override_font_sizes/font_size = 25
+text = "Time:"
