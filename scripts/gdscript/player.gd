@@ -24,8 +24,14 @@ var arrow_start_x : float = 0
 
 var current_guide_index : int = 0
 
+
+
 func _ready() -> void:
 	arrow_start_x = guiding_arrow.position.x
+	
+	Globals.total_eggs = get_tree().get_nodes_in_group("egg").size()
+	Globals.accquired_eggs = 0
+	Globals.eaten_eggs = 0
 
 func _unhandled_input(event: InputEvent) -> void:
 	#crouching
@@ -51,7 +57,7 @@ func _physics_process(delta: float) -> void:
 		velocity = velocity.move_toward(dir.normalized() * current_speed, acceleration * delta)
 		if is_crouching:
 			sprite_2d.play("sneak")
-			
+			Globals.is_sneaked = true
 			if not sneaking_grass.playing:
 				running_grass.stop()
 				sneaking_grass.play()
@@ -61,6 +67,8 @@ func _physics_process(delta: float) -> void:
 			if not running_grass.playing:
 				sneaking_grass.stop()
 				running_grass.play()
+			
+		Globals.is_moved = true
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, deacceleration * delta)
 		sprite_2d.play("idle")
@@ -92,7 +100,7 @@ func guide_arrow(dt : float) -> void:
 	var current_target := guide_target[current_guide_index]
 	if is_instance_valid(current_target):
 		var rot_decay := exp(-100 * dt)
-		guidng_arrow_pivot.rotation = lerp(guidng_arrow_pivot.rotation, (global_position - current_target.global_position).angle(), rot_decay)
+		guidng_arrow_pivot.rotation = lerp_angle(guidng_arrow_pivot.rotation, (global_position - current_target.global_position).angle(), rot_decay)
 	else:
 		guide_target.remove_at(current_guide_index)
 
@@ -107,4 +115,5 @@ func set_in_brush(value: bool) -> void:
 
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	if body.is_in_group("toddler"):
+		Globals.reset_level()
 		get_tree().call_deferred("reload_current_scene")

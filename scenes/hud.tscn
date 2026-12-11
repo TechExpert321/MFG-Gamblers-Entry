@@ -1,0 +1,118 @@
+[gd_scene format=3 uid="uid://n6gdn7qlvvjy"]
+
+[ext_resource type="Script" uid="uid://c380i7d2rwsit" path="res://scripts/gdscript/hud.gd" id="1_5ysmq"]
+[ext_resource type="Texture2D" uid="uid://dnpa4d85tfyed" path="res://images/Eggs/egg1.png" id="1_ahhtf"]
+[ext_resource type="Shader" uid="uid://jdjyutkvf7ep" path="res://scripts/shaders/outline.gdshader" id="1_oo0fn"]
+[ext_resource type="AudioStream" uid="uid://bbohmkbwx12gd" path="res://sounds/type.wav" id="4_6fi6k"]
+[ext_resource type="Texture2D" uid="uid://5syromrqfdob" path="res://images/CrankMeter/level0.png" id="5_uo2fv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_toqtt"]
+font_size = 60
+outline_color = Color(0.9822572, 0, 0.5765783, 1)
+shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5ysmq"]
+shader = ExtResource("1_oo0fn")
+shader_parameter/thickness = 1.0000000475
+shader_parameter/ring_count = 4
+shader_parameter/ring_offset = 0.0
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/border_clipping_fix = true
+shader_parameter/aspect_ratio = 1.0
+shader_parameter/square_border = false
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/max_or_add = false
+
+[sub_resource type="LabelSettings" id="LabelSettings_5ysmq"]
+font_size = 35
+outline_color = Color(0.9822572, 0, 0.5765783, 1)
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=932224024 groups=["hud"]]
+script = ExtResource("1_5ysmq")
+
+[node name="Score" type="Control" parent="." unique_id=823467503]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -214.0
+offset_top = 7.0
+offset_right = -8.0
+offset_bottom = 79.0
+grow_horizontal = 0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+offset_transform_enabled = true
+
+[node name="EggsScore" type="Label" parent="Score" unique_id=1792082685]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -41.5
+offset_right = 123.0
+offset_bottom = 41.5
+grow_vertical = 2
+pivot_offset = Vector2(61.5, 41.5)
+text = "0 / 2"
+label_settings = SubResource("LabelSettings_toqtt")
+
+[node name="EggSprite2D" type="TextureRect" parent="Score" unique_id=345137934]
+texture_filter = 1
+material = SubResource("ShaderMaterial_5ysmq")
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -74.0
+offset_top = -37.0
+offset_bottom = 37.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset = Vector2(37, 37)
+texture = ExtResource("1_ahhtf")
+
+[node name="Instruction" type="Label" parent="Score" unique_id=1096871371]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -809.25
+offset_top = -24.0
+offset_right = -151.25
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(329, 24.5)
+text = "WASD to move, Shift to sneak"
+label_settings = SubResource("LabelSettings_5ysmq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CrankMeter" type="Control" parent="." unique_id=1674835697]
+layout_mode = 3
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -67.0
+offset_top = -20.0
+offset_right = -27.0
+offset_bottom = 20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="MeterSprite2D" type="Sprite2D" parent="CrankMeter" unique_id=1694710687]
+texture_filter = 1
+scale = Vector2(4, 4)
+texture = ExtResource("5_uo2fv")
+
+[node name="Typing" type="AudioStreamPlayer" parent="." unique_id=1010500129]
+stream = ExtResource("4_6fi6k")
+volume_db = -8.667
