@@ -82,6 +82,18 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uk4lp"]
 size = Vector2(56, 232)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ryr05"]
+shader = ExtResource("3_uk4lp")
+shader_parameter/thickness = 1.0000000475
+shader_parameter/ring_count = 4
+shader_parameter/ring_offset = 0.77999998256544
+shader_parameter/outline_color = Color(1, 1, 1, 1)
+shader_parameter/border_clipping_fix = true
+shader_parameter/aspect_ratio = 1.0
+shader_parameter/square_border = false
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/max_or_add = false
+
 [node name="Toddler" type="CharacterBody2D" unique_id=1590420033 groups=["toddler"]]
 y_sort_enabled = true
 collision_layer = 2
@@ -96,10 +108,10 @@ hearing_radius = 100.0
 sound_look_duration = 0.8
 min_roam_wait = 1.0
 max_roam_wait = 3.0
-sugar_speed_bonus = 1.0
+sugar_speed_bonus = 5.0
 sugar_vision_bonus = 3.0
 sugar_hearing_bonus = 10.0
-max_sugar_stacks = 11
+marks_interval = 4
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=882182467]
 texture_filter = 1
@@ -121,3 +133,9 @@ rotation = -1.5707964
 scale = Vector2(0.3, 0.3)
 target_position = Vector2(0, 400)
 collide_with_areas = true
+
+[node name="State" type="Sprite2D" parent="." unique_id=628328190]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ryr05")
+position = Vector2(0, -32)
+texture = ExtResource("3_ryr05")

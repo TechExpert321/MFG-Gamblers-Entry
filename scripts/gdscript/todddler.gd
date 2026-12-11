@@ -1,8 +1,14 @@
 extends CharacterBody2D
 
+
+const OMG_MARK = preload("uid://bifp52pr1r3e4")
+const QUESTION_MARK = preload("res://images/question_mark.png")
+
+
 @onready var line_of_sight_ray: RayCast2D = $LineOfSightRay
 @onready var navigation_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var player: CharacterBody2D = get_tree().get_first_node_in_group("player")
+@onready var state: Sprite2D = $State
 
 @export_category("Behavior")
 @export var is_stationary := false
@@ -10,9 +16,9 @@ extends CharacterBody2D
 @export var guard_look_interval := 2.0
 
 @export_category("Speed & Acceleartion")
-@export var walk_speed := 50
-@export var run_speed := 100
-@export var turn_speed := 5
+@export var walk_speed := 50.0
+@export var run_speed := 100.0
+@export var turn_speed := 5.0
 @export var acceleration := 5
 @export var deacceleration := 3
 
@@ -41,6 +47,7 @@ extends CharacterBody2D
 
 @export_category("Misc")
 @export var player_radius := 0
+@export var marks_interval := 2
 
 var player_spotted := false
 var spotted_target: Node2D = null
@@ -59,6 +66,7 @@ var heard_angle := 0.0
 var sound_look_timer := 0.0
 var heard_investigate_pending := false
 var sound_cooldown_timer := 0.0
+var mark_timer := 0.0
 
 var idle_look_angle := 0.0
 var roam_wait_timer := 0.0
@@ -85,6 +93,8 @@ func _ready() -> void:
 		idle_look_angle = home_rotation + deg_to_rad(guard_sweep_deg)
 	else:
 		set_movement_target(roam())
+		
+	
 
 
 func _physics_process(delta: float) -> void:
@@ -96,7 +106,11 @@ func _physics_process(delta: float) -> void:
 
 	var can_see_player := detect_see()
 	var heard_sound := check_hearing()
-
+	
+	mark_timer = maxf(0.0,mark_timer - delta)
+	
+	if mark_timer <= 0.0:
+		state.hide()
 	if sound_look_timer > 0.0:
 		sound_look_timer = maxf(0.0, sound_look_timer - delta)
 		if sound_look_timer == 0.0 and heard_investigate_pending and not can_see_player:
@@ -111,6 +125,10 @@ func _physics_process(delta: float) -> void:
 			set_movement_target(nav_target)
 
 	if can_see_player:
+		mark_timer = marks_interval
+		state.show()
+		state.texture = OMG_MARK
+		
 		is_investigating = true
 		returning_home = false
 		heard_investigate_pending = false
@@ -121,6 +139,10 @@ func _physics_process(delta: float) -> void:
 		set_movement_target(spotted_target.global_position)
 
 	elif heard_sound and sound_look_timer <= 0.0 and not heard_investigate_pending and sound_cooldown_timer <= 0.0:
+		mark_timer = marks_interval
+		state.show()
+		state.texture = QUESTION_MARK
+		
 		heard_pos = player.global_position
 		var dir_to_sound := heard_pos - global_position
 		if dir_to_sound.length_squared() > 0.0001:
@@ -395,13 +417,13 @@ func _draw() -> void:
 		draw_polyline(PackedVector2Array([Vector2.ZERO, right_dir * ray_dists[steps]]), edge_color, 1.5, true)
 		draw_polyline(cone_outline, Color(base_rgb.r, base_rgb.g, base_rgb.b, 0.25), 1.5, true)
 
-func sugar_up(scale: float = 1.0) -> void:
+func sugar_up(scal: float = 1.0) -> void:
 	if sugar_stacks >= max_sugar_stacks:
 		return
 
-	var added := minf(scale, float(max_sugar_stacks) - sugar_stacks)
+	var added := minf(scal, float(max_sugar_stacks) - sugar_stacks)
 	sugar_stacks += added
-	walk_speed + sugar_speed_bonus * added
+	walk_speed += sugar_speed_bonus * added
 	run_speed += sugar_speed_bonus * 1.5 * added
 	turn_speed += sugar_turn_bonus * added
 	vision_range += sugar_vision_bonus * added

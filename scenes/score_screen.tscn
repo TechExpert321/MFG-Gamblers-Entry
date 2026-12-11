@@ -76,6 +76,7 @@ position = Vector2(426, 119)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_87ih8")
 animation = &"gold_egg"
+autoplay = "gold_egg"
 frame_progress = 0.88631076
 
 [node name="score_egg2" type="AnimatedSprite2D" parent="score_eggs" unique_id=1066151794]
@@ -84,6 +85,7 @@ position = Vector2(577, 187)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_87ih8")
 animation = &"gold_egg"
+autoplay = "gold_egg"
 frame_progress = 0.88631076
 
 [node name="score_egg3" type="AnimatedSprite2D" parent="score_eggs" unique_id=289262086]
@@ -92,6 +94,7 @@ position = Vector2(729, 119)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_87ih8")
 animation = &"gold_egg"
+autoplay = "gold_egg"
 
 [node name="win_label" type="Label" parent="." unique_id=1063641611]
 anchors_preset = 8
