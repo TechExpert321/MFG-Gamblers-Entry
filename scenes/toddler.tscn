@@ -1,61 +1,45 @@
 [gd_scene format=3 uid="uid://ir7asd4b0vsa"]
 
 [ext_resource type="Script" uid="uid://cd7mbeb17ut4a" path="res://scripts/gdscript/todddler.gd" id="1_603wq"]
-[ext_resource type="Texture2D" uid="uid://cteqn01bs05lm" path="res://images/toddlers/toddler_scan_left.png" id="2_0465s"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ryr05"]
-atlas = ExtResource("2_0465s")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0465s"]
-atlas = ExtResource("2_0465s")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_uk4lp"]
-atlas = ExtResource("2_0465s")
-region = Rect2(64, 0, 64, 64)
+[ext_resource type="Texture2D" uid="uid://cxevugx0yn28r" path="res://images/question_mark.png" id="3_ryr05"]
+[ext_resource type="Shader" uid="uid://jdjyutkvf7ep" path="res://scripts/shaders/outline.gdshader" id="3_uk4lp"]
+[ext_resource type="Texture2D" uid="uid://cteqn01bs05lm" path="res://images/toddlers/toddler_scan_left.png" id="4_uk4lp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_akaib"]
-atlas = ExtResource("2_0465s")
-region = Rect2(128, 0, 64, 64)
+atlas = ExtResource("4_uk4lp")
+region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8pvka"]
-atlas = ExtResource("2_0465s")
-region = Rect2(192, 0, 64, 64)
+atlas = ExtResource("4_uk4lp")
+region = Rect2(64, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_at4nc"]
-atlas = ExtResource("2_0465s")
-region = Rect2(256, 0, 64, 64)
+atlas = ExtResource("4_uk4lp")
+region = Rect2(128, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fx1ym"]
-atlas = ExtResource("2_0465s")
-region = Rect2(320, 0, 64, 64)
+atlas = ExtResource("4_uk4lp")
+region = Rect2(192, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1et3n"]
-atlas = ExtResource("2_0465s")
-region = Rect2(384, 0, 64, 64)
+atlas = ExtResource("4_uk4lp")
+region = Rect2(256, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_twgur"]
-atlas = ExtResource("2_0465s")
+atlas = ExtResource("4_uk4lp")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxlmf"]
+atlas = ExtResource("4_uk4lp")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_468cd"]
+atlas = ExtResource("4_uk4lp")
 region = Rect2(448, 0, 64, 64)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_87ih8"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_ommr8"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ryr05")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 1.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_0465s")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_uk4lp")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_akaib")
 }, {
@@ -73,14 +57,20 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_twgur")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxlmf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_468cd")
 }],
-"loop": 0,
-"name": &"scan_left_right",
-"speed": 7.0
+"loop": 1,
+"name": &"Idle",
+"speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_uk4lp"]
-size = Vector2(56, 232)
+[sub_resource type="CircleShape2D" id="CircleShape2D_0465s"]
+radius = 76.105194
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ryr05"]
 shader = ExtResource("3_uk4lp")
@@ -113,16 +103,17 @@ sugar_vision_bonus = 3.0
 sugar_hearing_bonus = 10.0
 marks_interval = 4
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=882182467]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1548000036]
 texture_filter = 1
-sprite_frames = SubResource("SpriteFrames_87ih8")
-animation = &"idle"
-autoplay = "idle"
+position = Vector2(-1, -14)
+sprite_frames = SubResource("SpriteFrames_ommr8")
+animation = &"Idle"
+autoplay = "Idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=328150368]
-position = Vector2(2, 3)
+position = Vector2(0, 2.9802322e-08)
 scale = Vector2(0.25, 0.25)
-shape = SubResource("RectangleShape2D_uk4lp")
+shape = SubResource("CircleShape2D_0465s")
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=688887399]
 path_desired_distance = 14.0
@@ -137,5 +128,5 @@ collide_with_areas = true
 [node name="State" type="Sprite2D" parent="." unique_id=628328190]
 texture_filter = 1
 material = SubResource("ShaderMaterial_ryr05")
-position = Vector2(0, -32)
+position = Vector2(0, -52)
 texture = ExtResource("3_ryr05")
